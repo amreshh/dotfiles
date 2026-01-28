@@ -4,6 +4,7 @@
   gpgsign = true
 [core]
   pager = delta
+	compression = 0
 [interactive]
   diffFilter = delta --color-only
 [delta]
@@ -22,3 +23,7 @@
 	path = ~/.gitconfig.local
 [pull]
 	rebase = true
+[pack]
+	compression = 9
+	window = 50
+	windowMemory = 100m
