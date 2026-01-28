@@ -4,7 +4,7 @@
   gpgsign = true
 [core]
   pager = delta
-	compression = 0
+	compression = 9
 [interactive]
   diffFilter = delta --color-only
 [delta]
