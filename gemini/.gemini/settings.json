@@ -9,6 +9,11 @@
   },
   "ui": {
     "hideBanner": true
+  },
+  "telemetry": {
+    "enabled": false
+  },
+  "privacy": {
+    "usageStatisticsEnabled": false
   }
 }
-
