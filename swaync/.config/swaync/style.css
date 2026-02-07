@@ -1,0 +1,160 @@
+/* Global Properties */
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-weight: 500;
+  transition: 0.2s ease-in-out;
+}
+
+/* Base Window Structure */
+.control-center .notification-row:focus,
+.control-center .notification-row:hover {
+  background: rgba(30, 30, 30, 0.6);
+  box-shadow: none;
+}
+
+/* The Main Notification Center Window */
+.control-center {
+  background: rgba(20, 20, 20, 0.45);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+}
+
+/* --- Widgets --- */
+
+/* Title Widget (Control Center Header) */
+.widget-title {
+  color: #ffffff;
+  margin: 10px;
+  font-size: 1.5rem;
+}
+
+.widget-title > button {
+  font-size: 1rem;
+  color: #b0b0b0;
+  text-shadow: none;
+  background: rgba(40, 40, 40, 0.6);
+  box-shadow: none;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 6px 12px;
+}
+
+.widget-title > button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+/* DND (Do Not Disturb) Toggles */
+.widget-dnd {
+  margin: 10px;
+  border-radius: 12px;
+  background: rgba(40, 40, 40, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.widget-dnd > switch {
+  border-radius: 12px;
+  background: #303030;
+}
+
+.widget-dnd > switch:checked {
+  background: #0a84ff; /* macOS Blue */
+}
+
+/* Volume & Backlight Sliders */
+.widget-volume,
+.widget-backlight {
+  background: rgba(40, 40, 40, 0.4);
+  margin: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.widget-volume trough,
+.widget-backlight trough {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  min-height: 8px;
+}
+
+.widget-volume highlight,
+.widget-backlight highlight {
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+/* MPRIS (Media Player) */
+.widget-mpris {
+  background: rgba(40, 40, 40, 0.4);
+  border-radius: 16px;
+  margin: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.widget-mpris > box > button {
+  border-radius: 12px;
+}
+
+/* --- Notifications --- */
+
+.notification-row {
+  outline: none;
+  margin: 10px;
+}
+
+.notification {
+  background: rgba(40, 40, 40, 0.6);
+  border-radius: 16px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Notification Header */
+.summary {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.time {
+  font-size: 0.8rem;
+  color: #b0b0b0;
+  margin-right: 24px;
+}
+
+.body {
+  font-size: 0.9rem;
+  color: #e0e0e0;
+}
+
+/* Action Buttons (Reply, etc.) */
+.notification-action {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-radius: 10px;
+  border: none;
+  box-shadow: none;
+  margin-top: 10px;
+}
+
+.notification-action:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Close Button */
+.close-button {
+  border-radius: 50%;
+  background: transparent;
+  color: #ff5f57; /* macOS close red */
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.close-button:hover {
+  background: rgba(255, 95, 87, 0.2);
+}
