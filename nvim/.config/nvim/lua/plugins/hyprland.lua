@@ -20,10 +20,9 @@ return {
   },
 
   -- 3. Filetype Detection: Force .conf files in /hypr/ to be 'hyprlang'
-  --    Using the init hook ensures this runs before files are loaded.
   {
-    "folke/lazy.nvim", -- Hooking into lazy init for filetype detection
-    opts = function()
+    "neovim/nvim-lspconfig",
+    init = function()
       vim.filetype.add({
         pattern = {
           -- Detects any .conf file inside a 'hypr' directory
@@ -37,24 +36,21 @@ return {
   {
     "stevearc/conform.nvim",
     opts = function(_, opts)
-      -- Define the custom formatter
+      -- Define the custom formatter using a Lua function for better performance
       opts.formatters.hyprindent = {
         meta = {
           description = "Neovim internal indentation",
         },
-        -- We launch a headless nvim instance to just format the file
-        command = "nvim",
-        args = {
-          "--headless",
-          "-c",
-          "set tabstop=2 shiftwidth=2 expandtab", -- Force 2-space indentation
-          "-c",
-          "normal! gg=G", -- Re-indent the whole file
-          "-c",
-          "wq", -- Save and quit
-          "$FILENAME",
-        },
-        stdin = false,
+        format = function(bufnr)
+          -- Save cursor position
+          local view = vim.fn.winsaveview()
+          -- Use built-in indentation
+          vim.api.nvim_buf_call(bufnr, function()
+            vim.cmd("normal! gg=G")
+          end)
+          -- Restore cursor position
+          vim.fn.winrestview(view)
+        end,
       }
 
       -- Assign it to hyprlang files

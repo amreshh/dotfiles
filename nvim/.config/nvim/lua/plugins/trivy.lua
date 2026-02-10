@@ -1,61 +1,170 @@
-return {
-  {
-    "mfussenegger/nvim-lint",
-    opts = {
-      -- LINTING: Keeps "red squiggles" restricted to the current file for performance
-      linters_by_ft = {
-        dockerfile = { "trivy" },
-        yaml = { "trivy" },
-        terraform = { "trivy" },
-        json = { "trivy" },
-      },
-    },
-    config = function(_, opts)
-      local lint = require("lint")
-      lint.linters_by_ft = opts.linters_by_ft
-
-      -- Create an Autocommand Group
-      local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
-
-      -- Trigger linting on Open, Save, and InsertLeave (typing finished)
-      vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
-        group = lint_augroup,
-        callback = function()
-          lint.try_lint()
-        end,
-      })
-    end,
-
-    -- KEYMAP: <leader>cv triggers the custom command defined below
-    keys = {
-      { "<leader>cv", "<cmd>Trivy<cr>", desc = "Trivy Scan (Secrets & Misconfig)" },
-    },
-
-    -- CUSTOM COMMAND: Scans the WHOLE PROJECT with specific scanners
-    init = function()
-      vim.api.nvim_create_user_command("Trivy", function()
-        -- 1. Find the Project Root
-        local root = LazyVim.root.get()
-
-        -- 2. Construct the command
-        -- We use 'trivy fs' with the specific '--scanners' flag you requested
-        -- We add '; read' to keep the window open for inspection
-        local cmd = "trivy fs --scanners secret,misconfig " .. root .. "; echo '\n[Press q to close]'; read"
-
-        -- 3. Open in a large floating terminal
-        Snacks.terminal(cmd, {
-          win = {
-            style = "float",
-            title = " 󰒃 Trivy Scan: Secrets & Misconfig ",
-            title_pos = "center",
-            width = 0.9,
-            height = 0.9,
-            border = "rounded",
-          },
-          interactive = false,
-          start_insert = false, -- Start in normal mode so you can scroll immediately
-        })
-      end, {})
-    end,
-  },
-}
+-- return {
+--   {
+--     "mfussenegger/nvim-lint",
+--     opts = function(_, opts)
+--       local trivy_supported_ft = {
+--         "terraform",
+--         "tf",
+--         "terraform-vars",
+--         "dockerfile",
+--         "yaml",
+--         "yml",
+--         "json",
+--         "jsonc",
+--         "toml",
+--         "sh",
+--         "bash",
+--         "zsh",
+--         "go",
+--         "gomod",
+--         "javascript",
+--         "typescript",
+--         "python",
+--         "markdown",
+--         "vim",
+--         "lua",
+--       }
+--
+--       for _, ft in ipairs(trivy_supported_ft) do
+--         opts.linters_by_ft[ft] = opts.linters_by_ft[ft] or {}
+--         table.insert(opts.linters_by_ft[ft], "trivy")
+--       end
+--
+--       -- Specific Overrides
+--       opts.linters_by_ft["json"] = { "trivy" }
+--       opts.linters_by_ft["jsonc"] = { "trivy" }
+--
+--       opts.linters = opts.linters or {}
+--       opts.linters.trivy = {
+--         stdin = false,
+--         args = { "filesystem", "--scanners", "misconfig,secret", "--format", "json", "--quiet" },
+--       }
+--     end,
+--
+--     -- CUSTOM COMMAND LOGIC (Highlighting & Range Fix)
+--     init = function()
+--       -- Helper: Focus the Main Editor Window
+--       local function focus_main_window()
+--         local best_win = 0
+--         local max_width = 0
+--         for _, win in ipairs(vim.api.nvim_tabpage_list_wins(0)) do
+--           local buf = vim.api.nvim_win_get_buf(win)
+--           local ft = vim.bo[buf].filetype
+--           local buftype = vim.bo[buf].buftype
+--           local width = vim.api.nvim_win_get_width(win)
+--
+--           local is_sidebar = (ft == "neo-tree" or ft == "trouble" or ft == "qf")
+--           local is_special = (
+--             buftype == "terminal"
+--             or buftype == "nofile"
+--             or vim.api.nvim_win_get_config(win).relative ~= ""
+--           )
+--
+--           if not is_sidebar and not is_special then
+--             if width > max_width then
+--               max_width = width
+--               best_win = win
+--             end
+--           end
+--         end
+--         if best_win ~= 0 then
+--           vim.api.nvim_set_current_win(best_win)
+--         end
+--       end
+--
+--       vim.api.nvim_create_user_command("Trivy", function()
+--         local root = LazyVim.root.get()
+--         vim.notify("Running Trivy Scan... (this may take a moment)", vim.log.levels.INFO)
+--
+--         vim.fn.jobstart({
+--           "trivy",
+--           "fs",
+--           "--scanners",
+--           "misconfig,secret",
+--           "--format",
+--           "json",
+--           "--quiet",
+--           root,
+--         }, {
+--           stdout_buffered = true,
+--           on_stdout = function(_, data)
+--             if not data then
+--               return
+--             end
+--             local json_str = table.concat(data, "")
+--             if json_str == "" then
+--               return
+--             end
+--
+--             local ok, parsed = pcall(vim.fn.json_decode, json_str)
+--             if not ok or not parsed.Results then
+--               vim.notify("Trivy: No results.", vim.log.levels.WARN)
+--               return
+--             end
+--
+--             -- SEVERITY COLOR MAPPING
+--             local severity_map = {
+--               CRITICAL = "E", -- Red
+--               HIGH = "E", -- Red
+--               MEDIUM = "W", -- Yellow
+--               LOW = "I", -- Blue
+--               UNKNOWN = "N",
+--             }
+--
+--             local qflist = {}
+--             for _, result in ipairs(parsed.Results) do
+--               local filename = root .. "/" .. result.Target -- Absolute path
+--
+--               local function add_items(list)
+--                 if not list then
+--                   return
+--                 end
+--                 for _, item in ipairs(list) do
+--                   -- ROBUST LINE PARSING
+--                   local start_line = item.StartLine or (item.CauseMetadata and item.CauseMetadata.StartLine) or 1
+--                   local end_line = item.EndLine or (item.CauseMetadata and item.CauseMetadata.EndLine) or start_line
+--
+--                   table.insert(qflist, {
+--                     filename = filename,
+--                     lnum = start_line,
+--                     end_lnum = end_line,
+--                     col = 1,
+--                     text = string.format(
+--                       "[%s] %s: %s",
+--                       item.Severity,
+--                       item.ID,
+--                       item.Title or item.Description or "Issue"
+--                     ),
+--                     type = severity_map[item.Severity] or "I",
+--                   })
+--                 end
+--               end
+--               add_items(result.Secrets)
+--               add_items(result.Misconfigurations)
+--             end
+--
+--             if #qflist > 0 then
+--               vim.fn.setqflist(qflist, "r")
+--               vim.notify("Trivy found " .. #qflist .. " issues.", vim.log.levels.WARN)
+--
+--               focus_main_window()
+--
+--               -- Open Trouble with specific settings to follow the cursor
+--               if package.loaded["trouble"] then
+--                 require("trouble").open({ mode = "quickfix", focus = false })
+--               else
+--                 vim.cmd("copen")
+--               end
+--             else
+--               vim.notify("Clean scan! No issues found.", vim.log.levels.INFO)
+--             end
+--           end,
+--         })
+--       end, {})
+--     end,
+--
+--     keys = {
+--       { "<leader>cv", "<cmd>Trivy<cr>", desc = "Trivy Scan Project" },
+--     },
+--   },
+-- }
