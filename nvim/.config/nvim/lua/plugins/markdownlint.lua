@@ -13,7 +13,7 @@ return {
     opts = {
       linters = {
         ["markdownlint-cli2"] = {
-          args = { "--config", HOME .. "/.markdownlint-cli2.yaml", "--" },
+          prepend_args = { "--config", os.getenv("HOME") .. "/.config/nvim/.markdownlint-cli2.yaml", "--" },
         },
       },
     },
