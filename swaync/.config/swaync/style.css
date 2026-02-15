@@ -1,160 +1,66 @@
-/* Global Properties */
+@define-color bg-dark #1a1b26;
+@define-color bg-light #24283b;
+@define-color fg #c0caf5;
+@define-color blue #7aa2f7;
+@define-color purple #bb9af7;
+@define-color red #f7768e;
+
 * {
-  font-family: "JetBrainsMono Nerd Font";
-  font-weight: 500;
-  transition: 0.2s ease-in-out;
+    font-family: "JetBrainsMono Nerd Font";
 }
 
-/* Base Window Structure */
-.control-center .notification-row:focus,
-.control-center .notification-row:hover {
-  background: rgba(30, 30, 30, 0.6);
-  box-shadow: none;
-}
-
-/* The Main Notification Center Window */
 .control-center {
-  background: rgba(20, 20, 20, 0.45);
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  padding: 12px;
+    background: @bg-dark;
+    border-radius: 12px;
+    border: 2px solid @blue;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    padding: 10px;
 }
 
-/* --- Widgets --- */
-
-/* Title Widget (Control Center Header) */
-.widget-title {
-  color: #ffffff;
-  margin: 10px;
-  font-size: 1.5rem;
-}
-
+/* Widgets */
+.widget-title { margin: 10px; font-size: 1.5rem; color: @blue; }
 .widget-title > button {
-  font-size: 1rem;
-  color: #b0b0b0;
-  text-shadow: none;
-  background: rgba(40, 40, 40, 0.6);
-  box-shadow: none;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 6px 12px;
+    background: @bg-light;
+    color: @red;
+    border-radius: 8px;
+    padding: 5px 15px;
+    border: 1px solid @red;
 }
 
-.widget-title > button:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+/* Volume Slider */
+.widget-volume {
+    background: @bg-light;
+    border-radius: 8px;
+    padding: 5px;
+    margin: 10px;
+    border: 1px solid @purple;
 }
 
-/* DND (Do Not Disturb) Toggles */
-.widget-dnd {
-  margin: 10px;
-  border-radius: 12px;
-  background: rgba(40, 40, 40, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+.widget-volume > box > label { color: @fg; } 
+
+/* Buttons Grid */
+.widget-buttons-grid {
+    background: transparent;
+    margin: 10px;
+    padding: 5px;
 }
 
-.widget-dnd > switch {
-  border-radius: 12px;
-  background: #303030;
+.widget-buttons-grid > box > button {
+    background: @bg-light;
+    border-radius: 8px;
+    margin: 5px;
+    min-height: 50px;
+    min-width: 50px;
+    color: @fg;
+    border: 1px solid @blue;
 }
 
-.widget-dnd > switch:checked {
-  background: #0a84ff; /* macOS Blue */
+.widget-buttons-grid > box > button:hover {
+    background: @purple;
+    color: @bg-dark;
 }
 
-/* Volume & Backlight Sliders */
-.widget-volume,
-.widget-backlight {
-  background: rgba(40, 40, 40, 0.4);
-  margin: 10px;
-  padding: 10px;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.widget-volume trough,
-.widget-backlight trough {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  min-height: 8px;
-}
-
-.widget-volume highlight,
-.widget-backlight highlight {
-  background: #ffffff;
-  border-radius: 12px;
-}
-
-/* MPRIS (Media Player) */
-.widget-mpris {
-  background: rgba(40, 40, 40, 0.4);
-  border-radius: 16px;
-  margin: 10px;
-  padding: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.widget-mpris > box > button {
-  border-radius: 12px;
-}
-
-/* --- Notifications --- */
-
-.notification-row {
-  outline: none;
-  margin: 10px;
-}
-
-.notification {
-  background: rgba(40, 40, 40, 0.6);
-  border-radius: 16px;
-  padding: 15px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-}
-
-/* Notification Header */
-.summary {
-  font-size: 1rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-.time {
-  font-size: 0.8rem;
-  color: #b0b0b0;
-  margin-right: 24px;
-}
-
-.body {
-  font-size: 0.9rem;
-  color: #e0e0e0;
-}
-
-/* Action Buttons (Reply, etc.) */
-.notification-action {
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  border-radius: 10px;
-  border: none;
-  box-shadow: none;
-  margin-top: 10px;
-}
-
-.notification-action:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-/* Close Button */
-.close-button {
-  border-radius: 50%;
-  background: transparent;
-  color: #ff5f57; /* macOS close red */
-  text-shadow: none;
-  box-shadow: none;
-}
-
-.close-button:hover {
-  background: rgba(255, 95, 87, 0.2);
+.widget-buttons-grid > box > button:checked {
+    background: @blue;
+    color: @bg-dark;
 }
