@@ -6,10 +6,10 @@
 vim.opt.mouse = ""
 
 -- Convert tab characters to spaces and set the width to 2 spaces
-vim.opt.tabstop = 2
-vim.opt.shiftwidth = 2
-vim.opt.softtabstop = 2
-vim.opt.expandtab = true
+-- vim.opt.tabstop = 2
+-- vim.opt.shiftwidth = 2
+-- vim.opt.softtabstop = 2
+-- vim.opt.expandtab = false
 
 -- Disable auto commenting next line
 vim.api.nvim_create_autocmd("BufEnter", {
