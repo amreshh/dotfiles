@@ -1,5 +1,3 @@
-local HOME = os.getenv("HOME")
-
 return {
   {
     "mason-org/mason.nvim",
