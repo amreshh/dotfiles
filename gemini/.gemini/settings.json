@@ -5,7 +5,12 @@
     }
   },
   "general": {
-    "previewFeatures": true
+    "previewFeatures": true,
+    "sessionRetention": {
+      "enabled": true,
+      "maxAge": "30d",
+      "warningAcknowledged": true
+    }
   },
   "ui": {
     "hideBanner": true,
@@ -18,4 +23,3 @@
     "usageStatisticsEnabled": false
   }
 }
-
