@@ -206,3 +206,33 @@ input[type="text"],
   background-color: rgba(30, 30, 30, 0.5) !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
 }
+
+/* --- Floating Glass Sidebar --- */
+
+#sidebar-box {
+  /* 1. Detach from the edges */
+  margin: 10px 0 10px 10px !important;
+
+  /* 2. Rounded corners for the floating look */
+  border-radius: 16px !important;
+
+  /* 3. The glassy "frost" background */
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+
+  /* 4. Force shadow to define the floating shape */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Remove the default separator line */
+#sidebar-splitter {
+  width: 8px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Ensure the internal list is also transparent */
+#sidebar,
+.sidebar-placesTree {
+  background-color: transparent !important;
+}
