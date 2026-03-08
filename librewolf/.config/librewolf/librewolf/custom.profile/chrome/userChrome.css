@@ -1,5 +1,9 @@
-/* 1. STRUCTURAL TRANSPARENCY */
-/* This "hollows out" the browser so Hyprland's blur can show through */
+/* ================================================================
+   LIBREWOLF ULTIMATE FLOATING GLASS - FINAL CONSOLIDATED
+   ================================================================ 
+*/
+
+/* 1. STRUCTURAL TRANSPARENCY & THEME NUKER */
 :root,
 #main-window,
 #browser-panel,
@@ -10,23 +14,20 @@
   background-color: transparent !important;
   appearance: none !important;
   border: none !important;
+  /* Kill theme variables forcing solid colors */
+  --lwt-sidebar-background-color: transparent !important;
+  --sidebar-background-color: transparent !important;
 }
 
 /* 2. TAB BAR & TABS */
 #TabsToolbar {
-  background-color: rgba(
-    0,
-    0,
-    0,
-    0.15
-  ) !important; /* Subtle tint for the tab strip */
+  background-color: rgba(0, 0, 0, 0.15) !important;
 }
 
-/* Style for the Active Tab - Added a Cyan Glow to match your Hyprland Border */
 .tabbrowser-tab[selected] .tab-background {
   background-color: rgba(255, 255, 255, 0.1) !important;
-  border-top: 2px solid rgba(51, 204, 255, 0.8) !important; /* Cyan top border */
-  box-shadow: 0 -4px 10px rgba(51, 204, 255, 0.2) !important; /* Subtle glow */
+  border-top: 2px solid rgba(51, 204, 255, 0.8) !important;
+  box-shadow: 0 -4px 10px rgba(51, 204, 255, 0.2) !important;
 }
 
 /* 3. URL BAR & SEARCH INPUTS */
@@ -35,204 +36,77 @@
   background-color: rgba(255, 255, 255, 0.07) !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
   border-radius: 12px !important;
-  box-shadow: none !important;
 }
 
-/* Focused URL Bar matching your Hyprland active_border */
 #urlbar[focused="true"] #urlbar-background {
   background-color: rgba(255, 255, 255, 0.12) !important;
   border: 1px solid rgba(51, 204, 255, 0.6) !important;
 }
 
-#urlbar-input,
-#searchbar .searchbar-textbox {
-  color: #ffffff !important;
-}
-
-/* 4. MENUS & POPUPS */
-/* Targets right-click menus and the hamburger menu */
-menupopup,
-panel {
-  --panel-background: rgba(15, 15, 15, 0.5) !important;
-  --panel-border-color: rgba(255, 255, 255, 0.1) !important;
-  --panel-border-radius: 12px !important;
-  appearance: none !important;
-  background: transparent !important;
-}
-
-.panel-arrowcontent,
-#typeaheadFocus,
-.autocomplete-richlistbox {
-  background-color: rgba(15, 15, 15, 0.5) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 12px !important;
-}
-
-menuitem:hover,
-.menu-iconic-item:hover,
-.subviewbutton:hover {
-  background-color: rgba(51, 204, 255, 0.2) !important; /* Cyan hover tint */
-}
-
-/* 5. DIALOGS & AUTH PROMPTS (Fixes the "All Black" Bar) */
-tabmodalprompt,
-#commonDialogWindow {
-  background-color: rgba(0, 0, 0, 0.3) !important;
-}
-
-.mainbox,
-.prompt-box,
-#modal-dialog-container {
-  background-color: rgba(25, 25, 25, 0.75) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+/* 4. FLOATING BOOKMARKS SIDEBAR */
+#sidebar-box {
+  margin: 10px 0 10px 10px !important;
   border-radius: 16px !important;
-}
-
-/* Fixing the input field in prompts */
-.prompt-textfield,
-#login-password,
-input[type="password"],
-input[type="text"] {
   background-color: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  border-radius: 8px !important;
-  color: white !important;
-  padding: 8px !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
+  overflow: hidden !important;
 }
 
-/* Button styling to match your cyan Sign-In button */
-button.prompt-button.primary,
-#ok-button {
-  background-color: #00d4ff !important;
-  color: #000000 !important;
-  font-weight: bold !important;
-  border-radius: 8px !important;
-}
-
-button.prompt-button.secondary,
-#cancel-button {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  color: white !important;
-  border-radius: 8px !important;
-}
-
-/* ================================================================
-   LIBREWOLF HOMEPAGE GLASS - AGGRESSIVE
-   ================================================================ 
-*/
-
-@-moz-document url("about:home"), url("about:newtab"), url("about:privatebrowsing") {
-  /* 1. FORCE TOTAL TRANSPARENCY ON ALL BACKGROUND LAYERS */
-  body,
-  .outer-wrapper,
-  .inner-wrapper,
-  main,
-  .activity-stream {
-    background-color: transparent !important;
-    background-image: none !important;
-  }
-
-  /* 2. THE SEARCH BAR - Frosted Glass Look */
-  .search-wrapper .search-inner-wrapper {
-    background-color: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
-    backdrop-filter: blur(25px) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
-  }
-
-  /* 3. TOP SITES / TILES - Making them float */
-  .top-site-outer .tile {
-    background-color: rgba(255, 255, 255, 0.08) !important;
-    backdrop-filter: blur(10px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
-  }
-
-  /* 4. REMOVE VIGNETTE / DIMMING */
-  .search-wrapper .logo-and-wordmark {
-    opacity: 0.9 !important;
-  }
-
-  /* 5. TEXT READABILITY */
-  .top-site-outer .title {
-    color: #ffffff !important;
-    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8) !important;
-    font-weight: 500 !important;
-  }
-}
-
-/* ================================================================
-   FORCE GLASS (OVERRIDING DARK THEMES)
-   ================================================================ 
-*/
-
-/* 1. Kill Theme-Specific Backgrounds */
-#sidebar-box,
 #sidebar,
 .sidebar-placesTree,
 #sidebar-header {
-  --sidebar-background: transparent !important;
-  --lwt-sidebar-background-color: transparent !important;
   background-color: transparent !important;
+  border: none !important;
 }
 
-/* 2. Style the Sidebar Search Bar to match URL Bar */
 #sidebar-search-container #search-box {
-  appearance: none !important;
   background-color: rgba(255, 255, 255, 0.08) !important;
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   border-radius: 12px !important;
   color: white !important;
-  box-shadow: none !important;
 }
 
-/* 3. Fix the solid PIN bar in Authentication dialogs */
-.prompt-textfield,
-#login-password,
-input[type="password"],
-input[type="text"],
-.text-input {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  border: 1px solid rgba(51, 204, 255, 0.4) !important;
-  border-radius: 12px !important;
-  color: white !important;
+/* 5. FLOATING WEBSITE POD (The 4-Corner Fix) */
+#browser {
+  background-color: transparent !important;
 }
 
-/* 4. Soften the Dialog Box itself */
+.browserContainer {
+  /* This creates the floating 'gap' on all sides */
+  margin: 10px 10px 10px 10px !important;
+
+  /* Perfect rounding for the website area */
+  border-radius: 16px !important;
+
+  /* Glass effect for the pod frame */
+  background-color: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+
+  /* CRITICAL: This clips the website content to the rounded corners */
+  overflow: hidden !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 6. CLEAN UP SEPARATORS */
+#sidebar-splitter {
+  width: 0px !important; /* Margin handles the gap now */
+  background: transparent !important;
+  border: none !important;
+}
+
+/* 7. DIALOGS & AUTH PROMPTS (Sync) */
 .mainbox,
 .prompt-box,
 #modal-dialog-container {
   background-color: rgba(30, 30, 30, 0.5) !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
-}
-
-/* --- Floating Glass Sidebar --- */
-
-#sidebar-box {
-  /* 1. Detach from the edges */
-  margin: 10px 0 10px 10px !important;
-
-  /* 2. Rounded corners for the floating look */
   border-radius: 16px !important;
-
-  /* 3. The glassy "frost" background */
-  background-color: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-
-  /* 4. Force shadow to define the floating shape */
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important;
 }
 
-/* Remove the default separator line */
-#sidebar-splitter {
-  width: 8px !important;
-  background: transparent !important;
-  border: none !important;
-}
-
-/* Ensure the internal list is also transparent */
-#sidebar,
-.sidebar-placesTree {
-  background-color: transparent !important;
+.prompt-textfield,
+#login-password {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(51, 204, 255, 0.4) !important;
+  border-radius: 12px !important;
 }
