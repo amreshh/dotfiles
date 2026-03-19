@@ -8,6 +8,7 @@ return {
           layout = { preset = "sidebar", preview = false },
           hidden = true, -- show hidden files
           ignored = true, -- show git ignored files
+          exclude = { "*.git" },
         },
         files = {
           hidden = true,
