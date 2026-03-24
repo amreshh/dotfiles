@@ -1,0 +1,65 @@
+format = """\
+  $username\
+  $directory\
+  $git_branch\
+  $git_status\
+  $fill\
+  $kubernetes\
+  $line_break\
+  $character\
+"""
+
+right_format = ""
+
+[fill]
+symbol = " "
+
+[directory]
+read_only = " "
+truncation_length = 3
+truncate_to_repo = false                                  #true
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "bold cyan"
+read_only_style = "red"
+truncation_symbol = ""
+
+[directory.substitutions]
+"~/.config" = " "
+"~/.dotfiles" = " "
+"~/Projects" = " "
+"~/Downloads" = " "
+"~/Pictures" = " "
+"~/Music" = " "
+"~" = " "
+
+[git_branch]
+symbol = " "
+style = "#6da3ff"
+
+[git_status]
+conflicted = "  ${count} "
+ahead = " ${count} "
+behind = " ${count} "
+diverged = "󰹹 ${ahead_count} ${behind_count} "
+#up_to_date = "✓ "
+untracked = " ${count} "
+stashed = " ${count} "
+modified = " ${count} "
+staged = " ${count} "
+renamed = "󰑕 ${count} "
+deleted = " ${count} "
+style = "#929c9f"
+
+[username]
+style_user = "white bold"
+style_root = "red bold"
+format = "[$user]($style) "
+disabled = false
+show_always = false
+
+[kubernetes]
+format = "[$symbol $namespace:$context]($style)"
+disabled = false
+contexts = [
+  { context_pattern = ".*talos.*", context_alias = "talos", style = "cyan", symbol = "󱃾" },
+]
