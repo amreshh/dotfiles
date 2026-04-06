@@ -25,6 +25,24 @@
   --padding-bar: 4px 8px;
 }
 
+/* ── UI Font Override ── */
+* {
+  font-family: "Inter Nerd Font Propo", sans-serif !important;
+  font-size: 10pt !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+/* ── URL Bar & Search Bar (Now matching the UI) ── */
+#urlbar-input,
+#searchbar {
+  font-family: "Inter Nerd Font Propo", sans-serif !important;
+  /* I kept this here so you can fine-tune the size/weight 
+     specifically for the address bar if needed */
+  font-size: 11pt !important;
+  font-weight: 500 !important; /* "Medium" weight often looks better for URLs */
+}
+
 /* ── 1. Transparency Engine ── */
 #main-window,
 #browser-panel,
