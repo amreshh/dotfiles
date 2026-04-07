@@ -1,0 +1,151 @@
+/* ================================================================
+   LIBREWOLF FLOATING GLASS - HYPRLAND (ALIGNED VERSION)
+   ================================================================ */
+
+:root {
+  /* ── Colors ── */
+  --glass-bg: rgba(15, 15, 20, 0.4);
+  --glass-bg-hover: rgba(255, 255, 255, 0.08);
+  --glass-bg-active: rgba(255, 255, 255, 0.14);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
+  --glass-shadow-soft: rgba(0, 0, 0, 0.3);
+  --accent: rgba(51, 204, 255, 0.8);
+  --text: rgba(255, 255, 255, 0.9);
+  --text-dim: rgba(255, 255, 255, 0.5);
+
+  /* ── Geometry ── */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  /* ── Spacing ── */
+  --margin-outer: 10px;
+  --margin-inner: 4px;
+  --padding-bar: 4px 8px;
+}
+
+/* ── UI Font Override ── */
+* {
+  font-family: "Inter Nerd Font Propo", sans-serif !important;
+  font-size: 10pt !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+
+/* ── URL Bar & Search Bar (Now matching the UI) ── */
+#urlbar-input,
+#searchbar {
+  font-family: "Inter Nerd Font Propo", sans-serif !important;
+  /* I kept this here so you can fine-tune the size/weight 
+     specifically for the address bar if needed */
+  font-size: 11pt !important;
+  font-weight: 500 !important; /* "Medium" weight often looks better for URLs */
+}
+
+/* ── 1. Transparency Engine ── */
+#main-window,
+#browser-panel,
+#navigator-toolbox,
+#nav-bar,
+#TabsToolbar,
+#browser,
+#appcontent browser,
+.browserContainer,
+#content-deck,
+#tabbrowser-tabpanels {
+  background: transparent !important;
+  background-color: transparent !important;
+  appearance: none !important;
+  border: none !important;
+}
+
+/* ── 2. Tab Bar ── */
+#TabsToolbar {
+  background-color: var(--glass-bg) !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background-color: var(--glass-bg-active) !important;
+  border-top: 2px solid var(--accent) !important;
+}
+
+.tabbrowser-tab:not([selected]):hover .tab-background {
+  background-color: var(--glass-bg-hover) !important;
+}
+
+/* ── 3. URL Bar ── */
+#urlbar-background {
+  background-color: var(--glass-bg-hover) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* ── 4. Nav Bar ── */
+#nav-bar {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ── 5. Bookmarks Toolbar ── */
+#PersonalToolbar {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-md) !important;
+  margin: 0 var(--margin-outer) var(--margin-inner) var(--margin-outer) !important;
+  padding: var(--padding-bar) !important;
+}
+
+/* ── 6. Website Container Pod ── */
+.browserContainer {
+  /* Top margin now matches the Sidebar (10px) */
+  margin: var(--margin-outer) var(--margin-outer) var(--margin-outer)
+    var(--margin-inner) !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--glass-border) !important;
+  overflow: hidden !important;
+  background-color: transparent !important;
+  box-shadow: 0 8px 32px var(--glass-shadow-soft) !important;
+}
+
+/* ── 7. Sidebar ── */
+#sidebar-box {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  /* Fixed margins to create a gap between sidebar and webpage */
+  margin: var(--margin-outer) var(--margin-inner) var(--margin-outer)
+    var(--margin-outer) !important;
+  border-radius: var(--radius-lg) !important;
+  overflow: hidden !important;
+}
+
+#sidebar,
+#sidebar-header,
+.sidebar-panel,
+#bookmarks-view,
+#historyTree {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+#sidebar-splitter {
+  border: none !important;
+  width: 1px !important;
+  background-color: transparent !important;
+}
+
+/* ── 8. Popups and menus ── */
+menupopup,
+panel {
+  background: var(--glass-bg) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 8px 32px var(--glass-shadow) !important;
+  appearance: none !important;
+}
+
+menuitem:hover {
+  background: var(--glass-bg-hover) !important;
+  border-radius: var(--radius-sm) !important;
+}
