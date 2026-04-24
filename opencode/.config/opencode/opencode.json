@@ -1,0 +1,5 @@
+{
+  "default_agent": "plan",
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": ["opencode-gemini-auth@latest"]
+}
