@@ -4,6 +4,7 @@ format = """\
   $git_branch\
   $git_status\
   $fill\
+  $terraform\
   $kubernetes\
   $line_break\
   $character\
@@ -63,3 +64,7 @@ disabled = false
 contexts = [
   { context_pattern = ".*talos.*", context_alias = "talos", style = "cyan", symbol = "󱃾" },
 ]
+
+[terraform]
+symbol = ""
+format = "[$symbol $workspace ]($style)"
