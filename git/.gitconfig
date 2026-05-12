@@ -27,3 +27,5 @@
 	compression = 9
 	window = 50
 	windowMemory = 100m
+[gpg]
+	program = /usr/bin/gpg-sq

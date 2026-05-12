@@ -1,0 +1,5 @@
+[encrypt]
+profile = "rfc9580"
+
+[key.generate]
+profile = "rfc9580"
