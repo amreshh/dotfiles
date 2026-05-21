@@ -3,3 +3,4 @@ profile = "rfc9580"
 
 [key.generate]
 profile = "rfc9580"
+cipher-suite = "cv25519"

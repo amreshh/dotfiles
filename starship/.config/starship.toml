@@ -62,7 +62,8 @@ show_always = false
 format = "[$symbol $namespace:$context]($style)"
 disabled = false
 contexts = [
-  { context_pattern = ".*talos.*", context_alias = "talos", style = "cyan", symbol = "󱃾" },
+  { context_pattern = ".*dev.*", context_alias = "dev", style = "green", symbol = "󱃾" },
+  { context_pattern = ".*prd.*", context_alias = "prd", style = "red", symbol = "󱃾" },
 ]
 
 [terraform]
