@@ -15,4 +15,21 @@ return {
       },
     },
   },
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        yamlls = {
+          settings = {
+            yaml = {
+              format = {
+                enable = true,
+                printWidth = 200,
+              },
+            },
+          },
+        },
+      },
+    },
+  },
 }
