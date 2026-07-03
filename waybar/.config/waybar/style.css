@@ -31,10 +31,7 @@ tooltip label {
 }
 
 #mode,
-#clock,
-#battery {
-  padding: 0 10px;
-}
+#clock
 
 #mode {
   background: #64727d;
@@ -42,12 +39,10 @@ tooltip label {
 }
 
 #clock,
-#battery,
 #cpu,
 #memory,
 #disk,
 #temperature,
-#backlight,
 #network,
 #pulseaudio,
 #wireplumber,
@@ -75,41 +70,11 @@ tooltip label {
   font-size: 14px;
 }
 
-#battery icon {
-  color: red;
-}
-
-#battery.charging,
-#battery.plugged {
-  color: #ffffff;
-  background-color: #26a65b;
-}
-
 @keyframes blink {
   to {
     background-color: #ffffff;
     color: #000000;
   }
-}
-
-#battery.warning:not(.charging) {
-  background-color: #f53c3c;
-  color: #ffffff;
-  animation-name: blink;
-  animation-duration: 0.5s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-}
-
-#battery.critical:not(.charging) {
-  background-color: #f53c3c;
-  color: #ffffff;
-  animation-name: blink;
-  animation-duration: 0.5s;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
 }
 
 label:focus {
