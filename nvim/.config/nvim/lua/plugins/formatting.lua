@@ -6,6 +6,9 @@ return {
       formatters_by_ft = {
         json = { "biome" },
         jsonc = { "biome" },
+        terraform = { "tofu_fmt" },
+        ["terraform-vars"] = { "tofu_fmt" },
+        hcl = { "tofu_fmt" },
       },
       formatters = {
         biome = {
