@@ -61,7 +61,7 @@ show_always = false
 
 [kubernetes]
 disabled = false
-format = "[$symbol $namespace:$context]($style)"
+format = "[$symbol $namespace:$context ]($style)"
 contexts = [
   { context_pattern = ".*dev.*", context_alias = "dev", style = "green", symbol = "󱃾" },
   { context_pattern = ".*prd.*", context_alias = "prd", style = "red", symbol = "󱃾" },
@@ -78,3 +78,4 @@ style = "blue bold"
 
 [azure.subscription_aliases]
 root = "\u001b[0;31m󰠅 root\u001b[0m"
+github = "\u001b[0;34m󰠅 github\u001b[0m"
