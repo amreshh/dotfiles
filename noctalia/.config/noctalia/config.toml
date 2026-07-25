@@ -1,0 +1,8 @@
+[wallpaper]
+enabled = true
+fill_mode = "crop"
+transition = ["fade"]
+transition_duration = 1500
+edge_smoothness = 0.3
+
+directory = "/home/amresh/Pictures/wallpapers"
