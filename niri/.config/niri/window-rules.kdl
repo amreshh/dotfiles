@@ -1,0 +1,34 @@
+window-rule {
+  draw-border-with-background false
+}
+
+window-rule {
+  background-effect {
+    blur true
+    xray false
+  }
+}
+
+window-rule {
+  geometry-corner-radius 20
+  clip-to-geometry true
+}
+
+window-rule {
+  match app-id="dev.noctalia.Noctalia"
+  open-floating true
+  default-column-width { fixed 1080; }
+  default-window-height { fixed 920; }
+}
+
+window-rule {
+  opacity 0.95
+  background-effect {
+    blur true
+  }
+}
+
+debug {
+  honor-xdg-activation-with-invalid-serial
+}
+

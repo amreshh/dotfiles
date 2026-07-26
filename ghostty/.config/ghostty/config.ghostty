@@ -1,3 +1,4 @@
 font-family = JetBrainsMono Nerd Font
 font-size = 14
 copy-on-select = clipboard
+background-opacity = 0.7
