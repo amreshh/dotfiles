@@ -1,0 +1,18 @@
+[git]
+modified_sign = " "
+added_sign = " "
+updated_sign = "󰑕 "
+untracked_sign = ""
+deleted_sign = " "
+ignored_sign = " "
+unknown_sign = ""
+clean_sign = ""
+
+modified = { fg = "#929c9f" }
+added = { fg = "#929c9f" }
+updated = { fg = "#929c9f" }
+untracked = { fg = "#929c9f" }
+deleted = { fg = "#929c9f" }
+ignored = { fg = "#929c9f" }
+unknown = { fg = "#929c9f" }
+clean = { fg = "#929c9f" }
