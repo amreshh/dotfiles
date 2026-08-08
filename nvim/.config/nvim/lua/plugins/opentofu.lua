@@ -11,7 +11,14 @@ return {
       servers = {
         terraformls = false,
         tflint = false,
-        tofuls = {},
+        tofu_ls = {
+          init_options = {
+            experimentalFeatures = {
+              validateOnSave = true,
+              prefillRequiredFields = true,
+            },
+          },
+        },
       },
     },
   },
