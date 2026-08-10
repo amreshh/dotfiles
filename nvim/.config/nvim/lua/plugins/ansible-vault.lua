@@ -1,10 +1,8 @@
 return {
   {
     "19bischof/nvim-ansible-vault",
-    config = function()
-      require("ansible-vault").setup({
-        vault_executable = "/usr/bin/ansible-vault",
-      })
-    end,
+    cmd = { "AnsibleVaultAccess", "AnsibleVaultEncryptFile", "AnsibleVaultEncryptInline" },
+    -- vault_executable defaults to "ansible-vault" and is resolved from $PATH
+    opts = {},
   },
 }

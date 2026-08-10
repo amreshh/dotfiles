@@ -8,13 +8,14 @@ return {
           layout = { preset = "sidebar", preview = false },
           hidden = true, -- show hidden files
           ignored = true, -- show git ignored files
+          -- the explorer walks the tree itself, so unlike files/grep it does
+          -- not get fd's built-in `-E .git`
           exclude = { "*.git" },
         },
         files = {
           hidden = true,
           ignored = true,
           exclude = {
-            "*.git",
             "*.terraform/",
             ".terraform.lock.hcl",
           },
@@ -22,6 +23,11 @@ return {
         grep = {
           hidden = true,
           ignored = true,
+          -- `ignored` passes --no-ignore, so mirror the file exclusions
+          exclude = {
+            "*.terraform/",
+            ".terraform.lock.hcl",
+          },
         },
       },
     },

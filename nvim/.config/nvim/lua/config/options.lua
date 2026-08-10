@@ -12,9 +12,9 @@ vim.opt.mouse = ""
 -- vim.opt.expandtab = false
 
 -- Disable auto commenting next line
-vim.api.nvim_create_autocmd("BufEnter", {
+vim.api.nvim_create_autocmd("FileType", {
   callback = function()
-    vim.opt.formatoptions:remove({ "c", "r", "o" })
+    vim.opt_local.formatoptions:remove({ "c", "r", "o" })
   end,
   desc = "Disable new line comment",
 })

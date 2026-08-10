@@ -8,4 +8,7 @@ transition_on_startup = true
 directory = "/home/amresh/Pictures/wallpapers"
 
 [bar.default]
-background_opacity = 0.4
+background_opacity = 0.3
+
+[widget.clock]
+format = "{:%H:%M} | {:%A %d %B %Y}"

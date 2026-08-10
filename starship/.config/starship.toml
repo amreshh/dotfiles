@@ -4,7 +4,9 @@ format = """\
   $git_branch\
   $git_status\
   $fill\
-  $terraform\
+  ${custom.terraform_default}\
+  ${custom.terraform_dev}\
+  ${custom.terraform_prd}\
   $kubernetes\
   $azure\
   $line_break\
@@ -67,9 +69,29 @@ contexts = [
   { context_pattern = ".*prd.*", context_alias = "prd", style = "red", symbol = "󱃾" },
 ]
 
-[terraform]
+[custom.terraform_default]
+shell = ["fish"]
+command = "cat .terraform/environment 2>/dev/null; or echo default"
+when = 'test -d .terraform; and set -l ws (cat .terraform/environment 2>/dev/null; or echo default); and test "$ws" != prd; and test "$ws" != dev'
 symbol = ""
-format = "[$symbol $workspace ]($style)"
+format = "[$symbol $output ]($style)"
+style = "#8787FF"
+
+[custom.terraform_dev]
+shell = ["fish"]
+command = "cat .terraform/environment 2>/dev/null; or echo default"
+when = 'test -d .terraform; and test (cat .terraform/environment 2>/dev/null; or echo default) = dev'
+symbol = ""
+format = "[$symbol $output ]($style)"
+style = "green"
+
+[custom.terraform_prd]
+shell = ["fish"]
+command = "cat .terraform/environment 2>/dev/null; or echo default"
+when = 'test -d .terraform; and test (cat .terraform/environment 2>/dev/null; or echo default) = prd'
+symbol = ""
+format = "[$symbol $output ]($style)"
+style = "red"
 
 [azure]
 disabled = false
