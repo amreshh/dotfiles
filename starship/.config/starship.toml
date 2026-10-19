@@ -70,25 +70,25 @@ contexts = [
 ]
 
 [custom.terraform_default]
-shell = ["fish"]
-command = "cat .terraform/environment 2>/dev/null; or echo default"
-when = 'test -d .terraform; and set -l ws (cat .terraform/environment 2>/dev/null; or echo default); and test "$ws" != prd; and test "$ws" != dev'
+shell = ["fish", "--no-config"]
+command = 'if test -n "$TF_WORKSPACE"; echo $TF_WORKSPACE; else; cat .terraform/environment 2>/dev/null; or echo default; end'
+when = 'test -d .terraform; and not contains -- (if test -n "$TF_WORKSPACE"; echo $TF_WORKSPACE; else; cat .terraform/environment 2>/dev/null; or echo default; end) dev prd'
 symbol = ""
 format = "[$symbol $output ]($style)"
 style = "#8787FF"
 
 [custom.terraform_dev]
-shell = ["fish"]
-command = "cat .terraform/environment 2>/dev/null; or echo default"
-when = 'test -d .terraform; and test (cat .terraform/environment 2>/dev/null; or echo default) = dev'
+shell = ["fish", "--no-config"]
+command = "echo dev"
+when = 'test -d .terraform; and test (if test -n "$TF_WORKSPACE"; echo $TF_WORKSPACE; else; cat .terraform/environment 2>/dev/null; or echo default; end) = dev'
 symbol = ""
 format = "[$symbol $output ]($style)"
 style = "green"
 
 [custom.terraform_prd]
-shell = ["fish"]
-command = "cat .terraform/environment 2>/dev/null; or echo default"
-when = 'test -d .terraform; and test (cat .terraform/environment 2>/dev/null; or echo default) = prd'
+shell = ["fish", "--no-config"]
+command = "echo prd"
+when = 'test -d .terraform; and test (if test -n "$TF_WORKSPACE"; echo $TF_WORKSPACE; else; cat .terraform/environment 2>/dev/null; or echo default; end) = prd'
 symbol = ""
 format = "[$symbol $output ]($style)"
 style = "red"
