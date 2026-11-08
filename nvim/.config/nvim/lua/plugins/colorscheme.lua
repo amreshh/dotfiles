@@ -8,7 +8,7 @@ return {
   {
     "LazyVim/LazyVim",
     opts = {
-      colorscheme = is_wsl and "tokyonight-storm" or "habamax",
+      colorscheme = is_wsl and "tokyonight-storm" or "tokyonight-night",
     },
   },
 }
