@@ -24,5 +24,6 @@
       "$defaults",
       "Reading, decrypting, copying or exporting anything from the pass password store (~/.password-store) or GnuPG (~/.gnupg, gpg-agent), by any command or script. Signing a commit with git commit is fine."
     ]
-  }
+  },
+  "switchModelsOnFlag": true
 }
