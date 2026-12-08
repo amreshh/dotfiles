@@ -5,7 +5,8 @@ set -gx GPG_TTY (tty)
 set -gx GOPATH ~/.go
 set -gx GOCACHE $GOPATH/build
 set -gx GOMODCACHE $GOPATH/mod
-set -gx AUTH_SOCK $XDG_RUNTIME_DIR/ssh-agent.socket
+
+set -gx SSH_AUTH_SOCK $XDG_RUNTIME_DIR/ssh-agent.socket
 
 set -gx GOPASS_CONFIG_COUNT 3
 set -gx GOPASS_CONFIG_KEY_0 age.agent-enabled
