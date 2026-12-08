@@ -1,31 +1,34 @@
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  allowedSignersFile = ~/.ssh/allowed_signers
 [commit]
   gpgsign = true
 [tag]
   gpgsign = true
+
 [core]
   pager = delta
-	compression = 9
 [interactive]
   diffFilter = delta --color-only
 [delta]
   navigate = true
   side-by-side = true
   line-numbers = true
-  features = arctic-fox
-  theme = "tokyonight_storm"
+  features = arctic-fox tokyo
+[delta "tokyo"]
+  syntax-theme = tokyonight_storm
 [merge]
   conflictStyle = zdiff3
-[include]
-  path = ~/.config/delta/themes.gitconfig
+
 [fetch]
   prune = true
-[include]
-	path = ~/.gitconfig.local
 [pull]
-	rebase = true
-[pack]
-	compression = 9
-	window = 50
-	windowMemory = 100m
-[gpg]
-	program = /usr/bin/gpg-sq
+  rebase = true
+[transfer]
+  fsckObjects = true
+
+[include]
+  path = ~/.config/delta/themes.gitconfig
+[include]
+  path = ~/.gitconfig.local
