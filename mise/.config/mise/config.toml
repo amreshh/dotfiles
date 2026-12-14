@@ -1,2 +1,47 @@
+[bootstrap.packages]
+"pacman:age" = "latest"
+"pacman:ansible" = "latest"
+"pacman:azure-cli" = "latest"
+"pacman:base-devel" = "latest"
+"pacman:bat" = "latest"
+"pacman:eza" = "latest"
+"pacman:fastfetch" = "latest"
+"pacman:fd" = "latest"
+"pacman:fzf" = "latest"
+"pacman:git" = "latest"
+"pacman:git-delta" = "latest"
+"pacman:github-cli" = "latest"
+"pacman:gopass" = "latest"
+"pacman:mise" = "latest"
+"pacman:neovim" = "latest"
+"pacman:opencode" = "latest"
+"pacman:openssh" = "latest"
+"pacman:paru" = "latest"
+"pacman:podman" = "latest"
+"pacman:ripgrep" = "latest"
+
+[bootstrap.services."ssh-agent.socket"]
+scope = "user"
+enabled = true
+state = "running"
+
+[settings.dotfiles]
+root = "~/.dotfiles"
+relative_symlinks = true
+
+[dotfile_groups]
+azure = {}
+bat = {}
+fish = {}
+git = {}
+ignore = {}
+mise = {}
+nvim = { exclude = [".gitignore"] }
+opencode = {}
+ssh = {}
+
 [tools]
 node = "latest"
+opentofu = "latest"
+terraform = "latest"
+"github:simoarpe/ziggity" = "latest"

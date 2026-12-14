@@ -2,6 +2,8 @@ if status is-interactive
     if type -q mise
         mise activate fish | source
     end
+else
+    fish_add_path -g ~/.local/share/mise/shims
 end
 
 set -g fish_greeting
