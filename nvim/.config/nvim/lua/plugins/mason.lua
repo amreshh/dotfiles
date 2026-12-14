@@ -1,11 +1,16 @@
 return {
   {
     "mason-org/mason.nvim",
+    cmd = {
+      "Mason",
+      "MasonInstall",
+      "MasonUninstall",
+      "MasonUpdate",
+      "MasonLog",
+    },
     opts = {
       ensure_installed = {
-        "tofu-ls",
-        "markdownlint-cli2",
-        "markdown-toc",
+        "prettier",
       },
     },
   },

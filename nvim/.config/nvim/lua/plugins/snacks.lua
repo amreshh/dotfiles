@@ -1,3 +1,13 @@
+-- Keep ignored files searchable without scanning dependency and cache directories.
+local exclude = {
+  ".terraform",
+  ".terraform.lock.hcl",
+  ".terragrunt-cache",
+  "node_modules",
+  ".venv",
+  "__pycache__",
+}
+
 return {
   "folke/snacks.nvim",
   opts = {
@@ -15,32 +25,18 @@ return {
         files = {
           hidden = true,
           ignored = true,
-          exclude = {
-            "*.terraform/",
-            ".terraform.lock.hcl",
-          },
+          exclude = exclude,
         },
         grep = {
           hidden = true,
           ignored = true,
-          -- `ignored` passes --no-ignore, so mirror the file exclusions
-          exclude = {
-            "*.terraform/",
-            ".terraform.lock.hcl",
-          },
+          exclude = exclude,
         },
       },
     },
     dashboard = {
       sections = {
         { section = "header" },
-        -- {
-        --   pane = 2,
-        --   section = "terminal",
-        --   cmd = "colorscript -e square",
-        --   height = 5,
-        --   padding = 1,
-        -- },
         { section = "keys", gap = 1, padding = 1 },
         { pane = 2, icon = " ", title = "Recent Files", section = "recent_files", indent = 2, padding = 1 },
         { pane = 2, icon = " ", title = "Projects", section = "projects", indent = 2, padding = 1 },
@@ -55,7 +51,7 @@ return {
           cmd = "git status --short --branch --renames",
           height = 5,
           padding = 1,
-          ttl = 5 * 60,
+          ttl = 60,
           indent = 3,
         },
         { section = "startup" },

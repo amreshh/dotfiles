@@ -10,14 +10,7 @@ return {
         -- Prevent Mason from auto-enabling previously installed Terraform tools.
         terraformls = false,
         tflint = false,
-        tofu_ls = {
-          init_options = {
-            experimentalFeatures = {
-              validateOnSave = true,
-              prefillRequiredFields = false,
-            },
-          },
-        },
+        tofu_ls = {},
         yamlls = {
           settings = {
             yaml = {

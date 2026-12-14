@@ -19,3 +19,23 @@ vim.filetype.add({
     [".terraformrc"] = "hcl",
   },
 })
+
+-- CLI validation reads the saved module. Keep it out of nvim-lint's InsertLeave events.
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("iac_validation", { clear = true }),
+  pattern = { "terraform", "terraform-vars", "opentofu", "opentofu-vars" },
+  callback = function(event)
+    require("util.iac").attach(event.buf, event.group)
+  end,
+})
+
+-- Disable auto commenting next line
+vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("disable_auto_comment", {
+    clear = true,
+  }),
+  callback = function()
+    vim.bo.formatoptions = vim.bo.formatoptions:gsub("[ro]", "")
+  end,
+  desc = "Disable automatic comment continuation",
+})

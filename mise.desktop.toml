@@ -1,0 +1,8 @@
+# Additional packages for native Linux desktops
+[dotfile_groups]
+claude = {}
+ghostty = {}
+librewolf = {}
+niri = {}
+noctalia = {}
+yazi = {}

@@ -11,16 +11,5 @@ vim.opt.mouse = ""
 -- vim.opt.softtabstop = 2
 -- vim.opt.expandtab = false
 
--- Disable auto commenting next line
-vim.api.nvim_create_autocmd("FileType", {
-  callback = function()
-    vim.opt_local.formatoptions:remove({ "c", "r", "o" })
-  end,
-  desc = "Disable new line comment",
-})
-
 -- Set cursor to block in all modes
 vim.opt.guicursor = "n-v-i-c:block-cursor"
-
--- Enable gui pinentry so it wont mess up nvim gui
-vim.env.PINENTRY_USER_DATA = "gui"
