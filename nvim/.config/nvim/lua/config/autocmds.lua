@@ -7,8 +7,15 @@
 -- Or remove existing autocmds by their group name (which is prefixed with `lazyvim_` for the defaults)
 -- e.g. vim.api.nvim_del_augroup_by_name("lazyvim_wrap_spell")
 
+-- Use the shared Terraform syntax for OpenTofu, including empty .tf files.
 vim.filetype.add({
+  extension = {
+    tf = "terraform",
+    tofu = "terraform",
+    tofuvars = "terraform-vars",
+  },
   filename = {
-    [".terraformrc"] = "terraform",
+    [".tofurc"] = "hcl",
+    [".terraformrc"] = "hcl",
   },
 })

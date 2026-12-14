@@ -22,10 +22,5 @@ vim.api.nvim_create_autocmd("FileType", {
 -- Set cursor to block in all modes
 vim.opt.guicursor = "n-v-i-c:block-cursor"
 
--- Enable virtual lines
-vim.diagnostic.config({
-  virtual_lines = true,
-})
-
 -- Enable gui pinentry so it wont mess up nvim gui
 vim.env.PINENTRY_USER_DATA = "gui"
