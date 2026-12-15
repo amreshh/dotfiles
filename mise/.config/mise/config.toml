@@ -40,6 +40,9 @@ nvim = { exclude = [".gitignore"] }
 opencode = {}
 ssh = {}
 
+[dotfile_groups.gnupg.entries]
+"~/.gnupg/gpg-agent.conf" = { source = ".gnupg/gpg-agent.conf.tera", mode = "template" }
+
 [tools]
 node = "latest"
 opentofu = "latest"

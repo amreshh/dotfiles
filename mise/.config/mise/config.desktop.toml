@@ -1,4 +1,6 @@
-# Additional packages for native Linux desktops
+[vars]
+pinentry_program = "/usr/bin/pinentry-qt"
+
 [dotfile_groups]
 claude = {}
 ghostty = {}
