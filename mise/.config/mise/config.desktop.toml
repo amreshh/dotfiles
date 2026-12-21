@@ -1,10 +1,93 @@
 [vars]
 pinentry_program = "/usr/bin/pinentry-qt"
 
+[bootstrap.packages]
+"pacman:btrfs-assistant" = "latest"
+"pacman:cachyos-recovery" = "latest"
+"pacman:cachyos-snapper-support" = "latest"
+"pacman:flatpak" = "latest"
+"pacman:fluxcd" = "latest"
+"pacman:ghostty" = "latest"
+"pacman:helium-browser-bin" = "latest"
+"pacman:inter-font" = "latest"
+"pacman:kubectl" = "latest"
+"pacman:noctalia" = "latest"
+"pacman:noctalia-greeter" = "latest"
+"pacman:talosctl" = "latest"
+"pacman:swtpm" = "latest"
+"pacman:ttf-jetbrains-mono-nerd" = "latest"
+"pacman:ttf-nerd-fonts-symbols" = "latest"
+"pacman:qemu-full" = "latest"
+"pacman:virt-manager" = "latest"
+"pacman:yazi" = "latest"
+
+[bootstrap.files."/etc/greetd/config.toml"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+[terminal]
+vt = 1
+
+[default_session]
+command = "/usr/bin/noctalia-greeter-session -- --session niri"
+user="greeter"
+"""
+
+[bootstrap.files."/etc/locale.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+LANG=en_US.UTF-8
+LC_ADDRESS=nl_NL.UTF-8
+LC_IDENTIFICATION=nl_NL.UTF-8
+LC_MEASUREMENT=nl_NL.UTF-8
+LC_MONETARY=nl_NL.UTF-8
+LC_NAME=nl_NL.UTF-8
+LC_NUMERIC=nl_NL.UTF-8
+LC_PAPER=nl_NL.UTF-8
+LC_TELEPHONE=nl_NL.UTF-8
+LC_TIME=en_US.UTF-8
+"""
+
+[bootstrap.files."/etc/libvirt/network.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+firewall_backend = "iptables"
+"""
+notify = ["libvirtd"]
+
+[bootstrap.services.libvirtd]
+state = "running"
+enabled = true
+on_change = "restart"
+
+[bootstrap.services.greetd]
+enabled = true
+state = "unchanged"
+
+[tools]
+"github:lgse/strata" = "latest"
+
+[tasks.bootstrap]
+depends = ["niri", "common", "btrfs"]
+
+[tasks.niri]
+run = ["touch ~/.config/niri/noctalia.kdl"]
+
+[tasks.btrfs]
+run = [
+  '''grep -q 'compress=zstd[^:]' /etc/fstab && sudo sed -E -i 's/compress=zstd([^:])/compress=zstd:4\1/g' /etc/fstab || true''',
+  'sudo findmnt --verify',
+  '''[ "$(findmnt -no FSTYPE /)" = btrfs ] && ! findmnt -no OPTIONS / | grep -q 'zstd:4' && sudo mount -o remount,compress=zstd:4 / || true''',
+]
+
 [dotfile_groups]
 claude = {}
 ghostty = {}
-librewolf = {}
 niri = {}
 noctalia = {}
 yazi = {}

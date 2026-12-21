@@ -9,6 +9,13 @@ directory = "/home/amresh/Pictures/wallpapers"
 
 [bar.default]
 background_opacity = 0.3
+font_family = "Inter"
+
+[control_center.calendar]
+show_week_numbers = true
+
+[shell]
+font_family = "Inter"
 
 [widget.clock]
 format = "{:%H:%M} | {:%A %d %B %Y}"
