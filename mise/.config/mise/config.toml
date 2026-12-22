@@ -12,6 +12,7 @@
 "pacman:git-delta" = "latest"
 "pacman:github-cli" = "latest"
 "pacman:gopass" = "latest"
+"pacman:jq" = "latest"
 "pacman:mise" = "latest"
 "pacman:neovim" = "latest"
 "pacman:opencode" = "latest"
