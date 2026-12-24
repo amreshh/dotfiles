@@ -1,8 +1,10 @@
 prefer-no-csd
+
 include "binds.kdl"
 include "window-rules.kdl"
 include "layer-rules.kdl"
 include "noctalia.kdl"
+include "outputs.kdl"
 
 spawn-at-startup "noctalia"
 screenshot-path "~/Pictures/screenshots/screenshot from %Y-%m-%d %H-%M-%S.png"
@@ -30,13 +32,6 @@ input {
         // accel-profile "flat"
         // scroll-method "no-scroll"
     }
-}
-
-output "DP-1" {
-    mode "3840x2160"
-    scale 1
-    transform "normal"
-    position x=1280 y=0
 }
 
 layout {

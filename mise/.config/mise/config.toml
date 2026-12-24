@@ -7,10 +7,11 @@
 "pacman:eza" = "latest"
 "pacman:fastfetch" = "latest"
 "pacman:fd" = "latest"
+"pacman:fish" = "latest"
+"pacman:fisher" = "latest"
 "pacman:fzf" = "latest"
 "pacman:git" = "latest"
 "pacman:git-delta" = "latest"
-"pacman:github-cli" = "latest"
 "pacman:gopass" = "latest"
 "pacman:jq" = "latest"
 "pacman:mise" = "latest"
@@ -46,8 +47,8 @@ ssh = {}
 
 [tools]
 node = "latest"
-opentofu = "latest"
-terraform = "latest"
+# opentofu = "latest"
+# terraform = "latest"
 github-cli = "latest"
 "github:simoarpe/ziggity" = "latest"
 
@@ -63,6 +64,14 @@ run = [
 [tasks.common]
 run = [
   "fish -c 'fisher update'",
-  "test -f ~/.ssh/id_mldsa44_ed25519 || ssh-keygen -t mldsa44-ed25519 -f ~/.ssh/id_mldsa44_ed25519 -C \"$USER@$(hostname)\"",
+  "test -f ~/.ssh/id_mldsa44_ed25519 || ssh-keygen -t mldsa44-ed25519 -a 100 -f ~/.ssh/id_mldsa44_ed25519 -C \"$USER@$(hostname)\"",
   "mkdir -p ~/.config/age && test -f ~/.config/age/key.txt || age-keygen -pq -o ~/.config/age/key.txt",
 ]
+
+[tasks.gopass]
+run = '''
+if [ -d "$HOME/.local/share/gopass/stores/root" ]; then
+  echo "gopass: store already set up"; exit 0
+fi
+gopass setup --crypto age
+'''

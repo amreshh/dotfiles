@@ -1,0 +1,7 @@
+output "DP-1" {
+    mode "3840x2160"
+    scale 1
+    transform "normal"
+    position x=1280 y=0
+}
+

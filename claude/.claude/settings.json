@@ -11,19 +11,22 @@
       "Bash(gpg-connect-agent *)"
     ]
   },
-  "model": "opus",
+  "model": "claude-opus-5-6",
   "modelSettings": {
     "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
       "effortLevel": "high"
     }
   },
   "tui": "fullscreen",
   "theme": "auto",
+  "switchModelsOnFlag": true,
   "autoMode": {
     "hard_deny": [
       "$defaults",
       "Reading, decrypting, copying or exporting anything from the pass password store (~/.password-store) or GnuPG (~/.gnupg, gpg-agent), by any command or script. Signing a commit with git commit is fine."
     ]
-  },
-  "switchModelsOnFlag": true
+  }
 }
