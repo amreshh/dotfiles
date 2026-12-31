@@ -1,0 +1,17 @@
+[bootstrap.packages]
+"pacman:bat" = "latest"
+
+[dotfile_groups.bat]
+exclude = ["**/download_theme.fish"]
+
+[tasks."bat:update-theme"]
+description = "Download the latest TokyoNight Storm theme into the repo"
+dir = "{{env.HOME}}/.dotfiles/bat/.config/bat/themes"
+run = [
+  "curl -fsSL -o tokyonight_storm.tmTheme https://raw.githubusercontent.com/folke/tokyonight.nvim/main/extras/sublime/tokyonight_storm.tmTheme",
+  "bat cache --build",
+  "git -C ~/.dotfiles diff --stat -- bat/",
+]
+
+[tasks."setup:bat"]
+run = "bat cache --build"
