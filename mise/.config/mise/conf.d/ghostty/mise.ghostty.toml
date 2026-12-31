@@ -1,0 +1,5 @@
+[bootstrap.packages]
+"pacman:ghostty" = "latest"
+
+[dotfile_groups.ghostty]
+ghostty = {}

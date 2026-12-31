@@ -2,5 +2,5 @@ env_conf_d = true
 
 [env_sets]
 desktop = ["niri", "noctalia"]
-vm = ["niri", "noctalia", "vm"]
+vm = ["niri", "noctalia", "ghostty", "vm"]
 wsl = ["wsl"]
