@@ -8,6 +8,7 @@
 
 # tools
 "pacman:age" = "latest"
+"pacman:base-devel" = "latest"
 "pacman:eza" = "latest"
 "pacman:fastfetch" = "latest"
 "pacman:fd" = "latest"
@@ -17,5 +18,6 @@
 "pacman:mise" = "latest"
 "pacman:podman" = "latest"
 "pacman:ripgrep" = "latest"
+"pacman:shelly" = "latest"
 "pacman:unzip" = "latest"
 "pacman:uv" = "latest"

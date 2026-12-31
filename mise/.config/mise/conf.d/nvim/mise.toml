@@ -1,8 +1,6 @@
 [bootstrap.packages]
-"pacman:base-devel" = "latest"
 "pacman:neovim" = "latest"
 "pacman:tree-sitter-cli" = "latest"
-# "pacman:tmux" = "latest"
 
 [tools]
 node = "lts"
