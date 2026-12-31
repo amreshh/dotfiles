@@ -3,6 +3,10 @@
 # External commands: git and awk, and only inside git repos. Kubeconfig and azureProfile.json are
 # parsed in fish and cached until the files change.
 
+# Transient prompt: before a command runs, fish redraws the prompt with --final-rendering,
+# which collapses the info line so scrollback only shows "❯ command".
+set -g fish_transient_prompt 1
+
 # Segments are cached between repaints (window resize, `commandline -f repaint`) and rebuilt
 # for every new prompt or directory change. This handler only exists once this file has been
 # autoloaded, so the very first prompt builds the segments because the cache is still empty.
@@ -13,13 +17,28 @@ end
 function fish_prompt
     set -l last_status $status
 
+    # $character, also used for the collapsed (transient) prompt
+    set -l char (set_color -o green)'❯'(set_color normal)' '
+    test $last_status -ne 0; and set char (set_color -o red)'❯'(set_color normal)' '
+
+    # Transient rendering: keep the blank separator line this prompt had, drop the info line
+    if contains -- --final-rendering $argv
+        test -n "$__prompt_nl"; and echo
+        printf '%s' $char
+        return
+    end
+
     if not set -q __prompt_left
         set -g __prompt_left "$(__prompt_username)$(__prompt_directory)$(__prompt_git)"
         set -g __prompt_right "$(__prompt_terraform)$(__prompt_kubernetes)$(__prompt_azure)"
     end
 
     # starship add_newline = true (skipped for the very first prompt)
-    set -q __prompt_drawn; and echo
+    set -g __prompt_nl
+    if set -q __prompt_drawn
+        echo
+        set __prompt_nl 1
+    end
     set -g __prompt_drawn 1
 
     # $fill: pad so the right segments sit at the right edge. When they don't fit, drop them:
@@ -31,15 +50,7 @@ function fish_prompt
         printf '%s\n' "$__prompt_left"
     end
 
-    # $character
-    if test $last_status -eq 0
-        set_color -o green
-    else
-        set_color -o red
-    end
-    printf '❯'
-    set_color normal
-    printf ' '
+    printf '%s' $char
 end
 
 # [username] show_always = false: only shown for root, over ssh, or as a switched user
