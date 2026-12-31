@@ -1,6 +1,6 @@
 {% if "vm" in mise_env %}
 output "Virtual-1" {
-    mode "2560x1440"
+    mode "3840x2160"
     scale 1
   }
 {% else %}

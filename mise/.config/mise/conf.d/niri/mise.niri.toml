@@ -8,4 +8,4 @@ exclude = ["**/*.tera"]
 "~/.config/niri/outputs.kdl" = { source = ".config/niri/outputs.kdl.tera", mode = "template" }
 
 [tasks."setup:niri"]
-run = "touch ~/.config/niri/noctalia.kdl"
+run = "mkdir -p ~/.config/niri && touch ~/.config/niri/noctalia.kdl"
