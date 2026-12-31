@@ -1,6 +1,6 @@
 env_conf_d = true
 
 [env_sets]
-desktop = ["niri", "noctalia"]
-vm = ["niri", "noctalia", "ghostty", "vm"]
+desktop = ["desktop", "niri", "noctalia", "ghostty"]
+vm = ["desktop", "vm", "niri", "noctalia", "ghostty"]
 wsl = ["wsl"]

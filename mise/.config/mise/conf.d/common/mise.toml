@@ -18,3 +18,4 @@
 "pacman:mise" = "latest"
 "pacman:podman" = "latest"
 "pacman:ripgrep" = "latest"
+"pacman:uv" = "latest"
