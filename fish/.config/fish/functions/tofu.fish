@@ -21,7 +21,7 @@ function tofu --description "OpenTofu with secrets from gopass via project marke
     # Flux age key: only the AGE-SECRET-KEY-* lines, comments dropped
     if test -f "$dir/.age-key"
         set -l entry (string trim < "$dir/.age-key")[1]
-        set -l keys (gopass show -o "$entry" | string match 'AGE-SECRET-KEY-*')
+        set -l keys (gopass show "$entry" | string match 'AGE-SECRET-KEY-*')
         if test (count $keys) -eq 0
             echo "tofu wrapper: no AGE-SECRET-KEY found in gopass entry '$entry'" >&2
             return 1

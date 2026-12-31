@@ -9,7 +9,7 @@ function az_sp_login --description "Azure SP login via PEM cert from gopass (per
     mkdir -p $certdir
     chmod 700 $certdir
     set -l pem "$certdir/$sp.pem"
-    gopass show -o $base/arm_client_certificate >$pem
+    gopass show $base/arm_client_certificate >$pem
     chmod 600 $pem
     if test ! -s "$pem"
         echo "Could not read PEM for '$sp' (path: $base/arm_client_certificate)" >&2
