@@ -1,2 +1,6 @@
+[bootstrap.packages]
+"pacman:git" = "latest"
+"pacman:git-delta" = "latest"
+
 [dotfile_groups]
 git = {}

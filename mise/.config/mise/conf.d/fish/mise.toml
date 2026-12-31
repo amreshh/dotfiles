@@ -1,0 +1,10 @@
+[bootstrap.packages]
+"pacman:fish" = "latest"
+"pacman:fisher" = "latest"
+
+[dotfile_groups]
+fish = {}
+
+
+[tasks."setup:fish"]
+run = ["fish -c 'fisher update'"]

@@ -1,5 +1,5 @@
 [tasks.bootstrap]
-depends = ["setup:ssh", "setup:niri"]
+depends = ["setup:ssh", "setup:niri", "setup:fish"]
 quiet = true
 run = "echo '✔ bootstrap finished'"
 

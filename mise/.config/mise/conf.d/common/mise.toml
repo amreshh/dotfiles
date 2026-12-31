@@ -1,0 +1,21 @@
+[bootstrap.packages]
+# fonts
+"pacman:inter-font" = "latest"
+"pacman:ttf-jetbrains-mono-nerd" = "latest"
+"pacman:ttf-nerd-fonts-symbols" = "latest"
+"pacman:noto-fonts" = "latest"
+"pacman:noto-fonts-emoji" = "latest"
+
+# tools
+"pacman:age" = "latest"
+"pacman:base-devel" = "latest"
+"pacman:bat" = "latest"
+"pacman:eza" = "latest"
+"pacman:fastfetch" = "latest"
+"pacman:fd" = "latest"
+"pacman:fzf" = "latest"
+"pacman:gopass" = "latest"
+"pacman:jq" = "latest"
+"pacman:mise" = "latest"
+"pacman:podman" = "latest"
+"pacman:ripgrep" = "latest"
