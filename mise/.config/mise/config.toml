@@ -1,85 +1,14 @@
 [tasks.bootstrap]
-depends = ["setup:ssh", "setup:niri", "setup:fish", "setup:bat", "setup:nvim"]
+depends = [
+  "setup:ssh",
+  "setup:niri",
+  "setup:fish",
+  "setup:bat",
+  "setup:nvim",
+  "setup:yazi",
+]
 quiet = true
 run = "echo '✔ bootstrap finished'"
 
 [settings]
 trusted_config_paths = ["~/.dotfiles"]
-
-# [bootstrap.packages]
-# "pacman:age" = "latest"
-# "pacman:ansible" = "latest"
-# "pacman:azure-cli" = "latest"
-# "pacman:base-devel" = "latest"
-# "pacman:bat" = "latest"
-# "pacman:eza" = "latest"
-# "pacman:fastfetch" = "latest"
-# "pacman:fd" = "latest"
-# "pacman:fish" = "latest"
-# "pacman:fisher" = "latest"
-# "pacman:fzf" = "latest"
-# "pacman:git" = "latest"
-# "pacman:git-delta" = "latest"
-# "pacman:gopass" = "latest"
-# "pacman:jq" = "latest"
-# "pacman:mise" = "latest"
-# "pacman:neovim" = "latest"
-# "pacman:opencode" = "latest"
-# "pacman:openssh" = "latest"
-# "pacman:paru" = "latest"
-# "pacman:podman" = "latest"
-# "pacman:ripgrep" = "latest"
-#
-# [bootstrap.services."ssh-agent.socket"]
-# scope = "user"
-# enabled = true
-# state = "running"
-#
-# [settings.dotfiles]
-# root = "~/.dotfiles"
-# relative_symlinks = true
-#
-# [dotfile_groups]
-# azure = {}
-# bat = {}
-# fish = {}
-# git = {}
-# ignore = {}
-# mise = {}
-# nvim = { exclude = [".gitignore"] }
-# opencode = {}
-# ssh = {}
-#
-# [dotfile_groups.gnupg.entries]
-# "~/.gnupg/gpg-agent.conf" = { source = ".gnupg/gpg-agent.conf.tera", mode = "template" }
-#
-# [tools]
-# node = "latest"
-# # opentofu = "latest"
-# # terraform = "latest"
-# github-cli = "latest"
-# "github:simoarpe/ziggity" = "latest"
-#
-# [tasks.bootstrap]
-# depends = ["common"]
-# quiet = true
-# run = [
-#   "echo '✔ bootstrap finished'",
-#   "echo \"SSH key:  $(cut -d' ' -f1,3 ~/.ssh/id_mldsa44_ed25519.pub)\"",
-#   "ssh-keygen -y -P '' -f ~/.ssh/id_mldsa44_ed25519 >/dev/null 2>&1 && echo '⚠ SSH key has NO passphrase: ssh-keygen -p -f ~/.ssh/id_mldsa44_ed25519' || echo '✔ SSH key is passphrase-protected'",
-# ]
-#
-# [tasks.common]
-# run = [
-#   "fish -c 'fisher update'",
-#   "test -f ~/.ssh/id_mldsa44_ed25519 || ssh-keygen -t mldsa44-ed25519 -a 100 -f ~/.ssh/id_mldsa44_ed25519 -C \"$USER@$(hostname)\"",
-#   "mkdir -p ~/.config/age && test -f ~/.config/age/key.txt || age-keygen -pq -o ~/.config/age/key.txt",
-# ]
-#
-# [tasks.gopass]
-# run = '''
-# if [ -d "$HOME/.local/share/gopass/stores/root" ]; then
-#   echo "gopass: store already set up"; exit 0
-# fi
-# gopass setup --crypto age
-# '''
