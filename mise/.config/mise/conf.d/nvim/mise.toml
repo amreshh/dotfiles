@@ -1,0 +1,14 @@
+[bootstrap.packages]
+"pacman:base-devel" = "latest"
+"pacman:neovim" = "latest"
+"pacman:tree-sitter-cli" = "latest"
+# "pacman:tmux" = "latest"
+
+[tools]
+node = "lts"
+
+[dotfile_groups.nvim]
+exclude = [".gitignore"]
+
+[tasks."setup:nvim"]
+run = "nvim --headless '+Lazy! restore' +qa"
