@@ -5,7 +5,7 @@ set -gx BAT_THEME tokyonight_storm
 
 set -gx SSH_AUTH_SOCK $XDG_RUNTIME_DIR/ssh-agent.socket
 
-set -gx GOPASS_CONFIG_COUNT 3
+set -gx GOPASS_CONFIG_COUNT 2
 set -gx GOPASS_CONFIG_KEY_0 age.agent-enabled
 set -gx GOPASS_CONFIG_VALUE_0 true
 set -gx GOPASS_CONFIG_KEY_1 age.agent-timeout
