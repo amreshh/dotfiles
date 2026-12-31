@@ -1,3 +1,6 @@
+env_conf_d = true
+
 [env_sets]
-desktop = ["desktop"]
+desktop = ["niri"]
+vm = ["niri", "noctalia", "ssh"]
 wsl = ["wsl"]

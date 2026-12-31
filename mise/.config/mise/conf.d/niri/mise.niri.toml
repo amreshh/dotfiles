@@ -1,0 +1,11 @@
+[bootstrap.packages]
+"pacman:niri" = "latest"
+
+[dotfile_groups.niri]
+exclude = ["**/*.tera"]
+
+[dotfile_groups.niri.entries]
+"~/.config/niri/outputs.kdl" = { source = ".config/niri/outputs.kdl.tera", mode = "template" }
+
+[tasks."setup:niri"]
+run = "touch ~/.config/niri/noctalia.kdl"

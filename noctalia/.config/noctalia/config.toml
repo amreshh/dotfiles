@@ -5,7 +5,7 @@ transition = ["fade"]
 transition_duration = 1500
 edge_smoothness = 0.3
 transition_on_startup = true
-directory = "/home/amresh/Pictures/wallpapers"
+#directory = "/home/amresh/Pictures/wallpapers"
 
 [bar.default]
 background_opacity = 0.3

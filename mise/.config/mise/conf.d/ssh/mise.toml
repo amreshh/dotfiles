@@ -1,0 +1,29 @@
+[bootstrap.packages]
+"pacman:openssh" = "latest"
+
+[bootstrap.services."ssh-agent.socket"]
+scope = "user"
+enabled = true
+state = "running"
+
+[dotfile_groups]
+ssh = {}
+
+# run by hand once per machine: mise run keys
+[tasks.keys]
+raw = true
+run = "test -f ~/.ssh/id_ecdsa || ssh-keygen -t ecdsa -b 384 -a 100 -f ~/.ssh/id_ecdsa -C \"$USER@$(hostname)\""
+
+# bootstrap hook: only checks, never prompts
+[tasks."setup:ssh"]
+quiet = true
+run = '''
+if [ -f ~/.ssh/id_ecdsa ]; then
+  echo "SSH key:  $(cut -d' ' -f1,3 ~/.ssh/id_ecdsa.pub)"
+  ssh-keygen -y -P '' -f ~/.ssh/id_ecdsa >/dev/null 2>&1 \
+    && echo '⚠ SSH key has NO passphrase: ssh-keygen -p -a 100 -f ~/.ssh/id_ecdsa' \
+    || echo '✔ SSH key is passphrase-protected'
+else
+  echo '⚠ no SSH key yet: mise run keys'
+fi
+'''

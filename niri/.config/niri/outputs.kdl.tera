@@ -1,0 +1,13 @@
+{% if "vm" in mise_env %}
+output "Virtual-1" {
+    mode "2560x1440"
+    scale 1
+  }
+{% else %}
+output "DP-1" {
+    mode "3840x2160"
+    scale 1
+    transform "normal"
+    position x=1280 y=0
+  }
+{% endif %}
