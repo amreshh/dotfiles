@@ -7,6 +7,9 @@
 # which collapses the info line so scrollback only shows "❯ command".
 set -g fish_transient_prompt 1
 
+# [cmd_duration]: only show commands that took at least this long (milliseconds)
+set -g __prompt_duration_min 2000
+
 # ---------------------------------------------------------------- icons
 # Every glyph used by the prompt, in one place. Values are Nerd Font code points
 # (\uXXXX or \UXXXXXXXX); swap in any other code point or paste a glyph directly.
@@ -71,7 +74,7 @@ function fish_prompt
     end
 
     if not set -q __prompt_left
-        set -g __prompt_left "$(__prompt_username)$(__prompt_directory)$(__prompt_git)"
+        set -g __prompt_left "$(__prompt_username)$(__prompt_directory)$(__prompt_git)$(__prompt_duration)"
         set -g __prompt_right "$(__prompt_terraform)$(__prompt_kubernetes)$(__prompt_azure)"
     end
 
@@ -228,6 +231,27 @@ function __prompt_git
         set_color normal
         printf ' '
     end
+end
+
+# [cmd_duration]: "took 1m3s" when the last command ran longer than the threshold
+function __prompt_duration
+    test -n "$CMD_DURATION"; and test $CMD_DURATION -ge $__prompt_duration_min; or return
+
+    set -l s (math -s0 $CMD_DURATION / 1000)
+    set -l text
+    if test $s -ge 3600
+        set text (math -s0 $s / 3600)h(math -s0 $s % 3600 / 60)m(math $s % 60)s
+    else if test $s -ge 60
+        set text (math -s0 $s / 60)m(math $s % 60)s
+    else
+        set text (math -s1 $CMD_DURATION / 1000)s
+    end
+
+    printf 'took '
+    set_color -o yellow
+    printf '%s' $text
+    set_color normal
+    printf ' '
 end
 
 # [custom.terraform_default], [custom.terraform_dev], [custom.terraform_prd]
