@@ -1,3 +1,5 @@
+status is-interactive; or return
+
 abbr -a vim nvim
 abbr -a cat bat
 abbr -a cilium cilium-cli
