@@ -7,6 +7,48 @@
 # which collapses the info line so scrollback only shows "❯ command".
 set -g fish_transient_prompt 1
 
+# ---------------------------------------------------------------- icons
+# Every glyph used by the prompt, in one place. Values are Nerd Font code points
+# (\uXXXX or \UXXXXXXXX); swap in any other code point or paste a glyph directly.
+
+# prompt character
+set -g __prompt_icon_char '❯'
+
+# [directory]
+set -g __prompt_icon_readonly \uea75 # 
+# [directory.substitutions]: <path prefix> <icon>, checked in order, first match wins
+set -g __prompt_dir_subs
+set -a __prompt_dir_subs '~/.config' \uf013 # 
+set -a __prompt_dir_subs '~/.dotfiles' \ueb51 # 
+set -a __prompt_dir_subs '~/Projects' \uea84 # 
+set -a __prompt_dir_subs '~/Downloads' \uf409 # 
+set -a __prompt_dir_subs '~/Pictures' \uf03e # 
+set -a __prompt_dir_subs '~/Music' \uec1b # 
+set -a __prompt_dir_subs '~' \uf46d # 
+
+# [git_branch] + [git_status]
+set -g __prompt_icon_branch \uf418 # 
+set -g __prompt_icon_conflicted \uf024 # 
+set -g __prompt_icon_stashed \uf01c # 
+set -g __prompt_icon_deleted \uea81 # 
+set -g __prompt_icon_renamed \U000f0455 # 󰑕
+set -g __prompt_icon_modified \uf044 # 
+set -g __prompt_icon_staged \uf00c # 
+set -g __prompt_icon_untracked \uf128 # 
+set -g __prompt_icon_diverged \U000f0e79 # 󰹹
+set -g __prompt_icon_ahead \ueaa1 # 
+set -g __prompt_icon_behind \uea9a # 
+
+# [custom.terraform_*]
+set -g __prompt_icon_terraform \ue8bd # 
+
+# [kubernetes]: default symbol, and the one used for dev/prd contexts
+set -g __prompt_icon_kube '☸ '
+set -g __prompt_icon_kube_env \U000f10fe # 󱃾
+
+# [azure]
+set -g __prompt_icon_azure \U000f0805 # 󰠅
+
 # Segments are cached between repaints (window resize, `commandline -f repaint`) and rebuilt
 # for every new prompt or directory change. This handler only exists once this file has been
 # autoloaded, so the very first prompt builds the segments because the cache is still empty.
@@ -18,8 +60,8 @@ function fish_prompt
     set -l last_status $status
 
     # $character, also used for the collapsed (transient) prompt
-    set -l char (set_color -o green)'❯'(set_color normal)' '
-    test $last_status -ne 0; and set char (set_color -o red)'❯'(set_color normal)' '
+    set -l char (set_color -o green)$__prompt_icon_char(set_color normal)' '
+    test $last_status -ne 0; and set char (set_color -o red)$__prompt_icon_char(set_color normal)' '
 
     # Transient rendering: keep the blank separator line this prompt had, drop the info line
     if contains -- --final-rendering $argv
@@ -76,8 +118,7 @@ function __prompt_directory
 
     # [directory.substitutions]: the first prefix that matches becomes an icon
     set -l icon
-    set -l subs '~/.config' \uf013 '~/.dotfiles' \ueb51 '~/Projects' \uea84 \
-        '~/Downloads' \uf409 '~/Pictures' \uf03e '~/Music' \uec1b '~' \uf46d
+    set -l subs $__prompt_dir_subs
     while set -q subs[2]
         if test "$dir" = "$subs[1]"; or string match -q -- "$subs[1]/*" $dir
             set dir (string sub -s (math (string length -- $subs[1]) + 2) -- $dir)
@@ -98,7 +139,7 @@ function __prompt_directory
     printf '%s%s' $icon $dir
     if not test -w $PWD
         set_color red
-        printf ' %s' \uea75
+        printf ' %s' $__prompt_icon_readonly
     end
     set_color normal
     printf ' '
@@ -157,7 +198,7 @@ function __prompt_git
     # git_branch default format: "on [$symbol$branch(:$remote_branch)]($style) "
     printf 'on '
     set_color 6da3ff
-    printf '%s %s' \uf418 $branch
+    printf '%s %s' $__prompt_icon_branch $branch
     if test -n "$remote_branch"; and test "$remote_branch" != "$branch"
         printf ':%s' $remote_branch
     end
@@ -166,19 +207,19 @@ function __prompt_git
 
     # git_status default format: "([\[$all_status$ahead_behind\]]($style) )"
     set -l st
-    test $conflicted -gt 0; and set -a st \uf024"  $conflicted "
-    test $stashed -gt 0; and set -a st \uf01c" $stashed "
-    test $deleted -gt 0; and set -a st \uea81" $deleted "
-    test $renamed -gt 0; and set -a st \U000f0455" $renamed "
-    test $modified -gt 0; and set -a st \uf044" $modified "
-    test $staged -gt 0; and set -a st \uf00c" $staged "
-    test $untracked -gt 0; and set -a st \uf128" $untracked "
+    test $conflicted -gt 0; and set -a st $__prompt_icon_conflicted"  $conflicted "
+    test $stashed -gt 0; and set -a st $__prompt_icon_stashed" $stashed "
+    test $deleted -gt 0; and set -a st $__prompt_icon_deleted" $deleted "
+    test $renamed -gt 0; and set -a st $__prompt_icon_renamed" $renamed "
+    test $modified -gt 0; and set -a st $__prompt_icon_modified" $modified "
+    test $staged -gt 0; and set -a st $__prompt_icon_staged" $staged "
+    test $untracked -gt 0; and set -a st $__prompt_icon_untracked" $untracked "
     if test $ahead -gt 0; and test $behind -gt 0
-        set -a st \U000f0e79" $ahead $behind "
+        set -a st $__prompt_icon_diverged" $ahead $behind "
     else if test $ahead -gt 0
-        set -a st \ueaa1" $ahead "
+        set -a st $__prompt_icon_ahead" $ahead "
     else if test $behind -gt 0
-        set -a st \uea9a" $behind "
+        set -a st $__prompt_icon_behind" $behind "
     end
 
     if set -q st[1]
@@ -209,7 +250,7 @@ function __prompt_terraform
         case '*'
             set_color 8787ff
     end
-    printf '%s %s ' \ue8bd $ws
+    printf '%s %s ' $__prompt_icon_terraform $ws
     set_color normal
 end
 
@@ -244,16 +285,16 @@ function __prompt_kube_render
     end
 
     # contexts = [...] (unmatched contexts get starship's defaults)
-    set -l sym '☸ '
+    set -l sym $__prompt_icon_kube
     set -l style -o cyan
     set -l name $ctx
     switch $ctx
         case '*dev*'
-            set sym \U000f10fe
+            set sym $__prompt_icon_kube_env
             set style green
             set name dev
         case '*prd*'
-            set sym \U000f10fe
+            set sym $__prompt_icon_kube_env
             set style red
             set name prd
     end
@@ -335,10 +376,10 @@ function __prompt_azure_render --argument-names file
     switch $name
         case root
             set_color red
-            printf '%s root' \U000f0805
+            printf '%s root' $__prompt_icon_azure
         case github
             set_color blue
-            printf '%s github' \U000f0805
+            printf '%s github' $__prompt_icon_azure
         case '*'
             set_color -o blue
             printf '%s' $name
