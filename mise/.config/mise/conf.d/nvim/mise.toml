@@ -11,4 +11,4 @@ node = "lts"
 exclude = [".gitignore"]
 
 [tasks."setup:nvim"]
-run = "nvim --headless '+Lazy! restore' +qa"
+run = "nvim --headless '+Lazy! sync' +qa"
