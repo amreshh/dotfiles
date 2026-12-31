@@ -1,4 +1,4 @@
-function az_sp_login --description "Azure SP login via PEM cert from pass (persists until 'az logout')"
+function az_sp_login --description "Azure SP login via PEM cert from gopass (persists until 'az logout')"
     if test (count $argv) -lt 1
         echo "Usage: az_sp_login <service-principal-name>" >&2
         return 1
@@ -9,7 +9,7 @@ function az_sp_login --description "Azure SP login via PEM cert from pass (persi
     mkdir -p $certdir
     chmod 700 $certdir
     set -l pem "$certdir/$sp.pem"
-    pass show $base/arm_client_certificate >$pem
+    gopass show -o $base/arm_client_certificate >$pem
     chmod 600 $pem
     if test ! -s "$pem"
         echo "Could not read PEM for '$sp' (path: $base/arm_client_certificate)" >&2
@@ -17,7 +17,7 @@ function az_sp_login --description "Azure SP login via PEM cert from pass (persi
         return 1
     end
 
-    set -l sub (pass show $base/arm_subscription_id 2>/dev/null)
+    set -l sub (gopass show -o $base/arm_subscription_id 2>/dev/null)
     set -l subargs
     if test -n "$sub"
         set subargs --subscription $sub
@@ -26,9 +26,9 @@ function az_sp_login --description "Azure SP login via PEM cert from pass (persi
     end
 
     az login --service-principal \
-        --username (pass show $base/arm_client_id) \
+        --username (gopass show -o $base/arm_client_id) \
         --certificate $pem \
-        --tenant (pass show $base/arm_tenant_id) \
+        --tenant (gopass show -o $base/arm_tenant_id) \
         $subargs
     or begin
         echo "az login failed" >&2
