@@ -80,8 +80,9 @@ function __prompt_directory
         '~/Downloads' \uf409 '~/Pictures' \uf03e '~/Music' \uec1b '~' \uf46d
     while set -q subs[2]
         if test "$dir" = "$subs[1]"; or string match -q -- "$subs[1]/*" $dir
-            set icon "$subs[2] "
             set dir (string sub -s (math (string length -- $subs[1]) + 2) -- $dir)
+            set icon $subs[2]
+            test -n "$dir"; and set icon "$icon "
             break
         end
         set -e subs[1..2]
