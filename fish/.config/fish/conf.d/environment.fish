@@ -1,4 +1,4 @@
-set -gx PATH ~/.local/bin
+set -gx PATH ~/.local/bin $PATH
 set -gx EDITOR nvim
 set -gx BAT_THEME tokyonight_storm
 
