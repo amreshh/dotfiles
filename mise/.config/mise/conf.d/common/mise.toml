@@ -9,7 +9,6 @@
 # tools
 "pacman:age" = "latest"
 "pacman:base-devel" = "latest"
-"pacman:bat" = "latest"
 "pacman:eza" = "latest"
 "pacman:fastfetch" = "latest"
 "pacman:fd" = "latest"
