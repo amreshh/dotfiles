@@ -1,0 +1,14 @@
+[bootstrap.packages]
+"pacman:yazi" = "latest"
+"pacman:file" = "latest"
+"pacman:ffmpeg" = "latest"
+"pacman:7zip" = "latest"
+"pacman:poppler" = "latest"
+"pacman:resvg" = "latest"
+"pacman:imagemagick" = "latest"
+
+[dotfile_groups]
+yazi = {}
+
+[tasks."setup:yazi"]
+run = "ya pkg install"

@@ -1,0 +1,5 @@
+[tools]
+opencode = "latest"
+
+[dotfile_groups]
+opencode = {}
