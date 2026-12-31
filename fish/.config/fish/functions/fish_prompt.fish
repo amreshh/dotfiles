@@ -69,33 +69,32 @@ function __prompt_username
     printf ' '
 end
 
-# [directory]
+# [directory]: icon substitution, then keep the last 3 folders with … for the rest
 function __prompt_directory
     # home -> ~
     set -l dir (string replace -r -- '^'(string escape --style=regex -- $HOME)'(?=/|$)' '~' $PWD)
 
-    # [directory.substitutions]: the first one matching at the start of the path wins
-    set -l subs '^~/\.config(?=/|$)' \uf013' ' \
-        '^~/\.dotfiles(?=/|$)' \ueb51' ' \
-        '^~/Projects(?=/|$)' \uea84' ' \
-        '^~/Downloads(?=/|$)' \uf409' ' \
-        '^~/Pictures(?=/|$)' \uf03e' ' \
-        '^~/Music(?=/|$)' \uec1b' ' \
-        '^~(?=/|$)' \uf46d' '
+    # [directory.substitutions]: the first prefix that matches becomes an icon
+    set -l icon
+    set -l subs '~/.config' \uf013 '~/.dotfiles' \ueb51 '~/Projects' \uea84 \
+        '~/Downloads' \uf409 '~/Pictures' \uf03e '~/Music' \uec1b '~' \uf46d
     while set -q subs[2]
-        set dir (string replace -r -- $subs[1] $subs[2] $dir); and break
+        if test "$dir" = "$subs[1]"; or string match -q -- "$subs[1]/*" $dir
+            set icon "$subs[2] "
+            set dir (string sub -s (math (string length -- $subs[1]) + 2) -- $dir)
+            break
+        end
         set -e subs[1..2]
     end
 
-    # truncation_length = 3, truncation_symbol = ""
-    set -l parts (string split -- / $dir)
-    test -z "$parts[1]"; and set -e parts[1]
+    # truncation_length = 3: the icon doesn't count and always stays; … marks cut folders
+    set -l parts (string split -n -- / $dir)
     if test (count $parts) -gt 3
-        set dir (string join -- / $parts[-3..-1])
+        set dir "…/"(string join -- / $parts[-3..-1])
     end
 
     set_color -o cyan
-    printf '%s' $dir
+    printf '%s%s' $icon $dir
     if not test -w $PWD
         set_color red
         printf ' %s' \uea75
