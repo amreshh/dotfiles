@@ -1,0 +1,9 @@
+[bootstrap.packages]
+"pacman:pinentry" = "latest"
+"pacman:gnupg" = "latest"
+
+[vars]
+pinentry_program = "/usr/bin/pinentry-curses"
+
+[dotfile_groups.pinentry.entries]
+"~/.config/pinentry/preexec" = { source = ".config/pinentry/preexec.tera", mode = "template" }

@@ -1,0 +1,5 @@
+[bootstrap.packages]
+"pacman:gtk3" = "latest"
+
+[vars]
+pinentry_program = "/usr/bin/pinentry-gtk"

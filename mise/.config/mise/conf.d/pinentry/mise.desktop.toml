@@ -1,0 +1,6 @@
+[bootstrap.packages]
+"pacman:kguiaddons" = "latest"
+"pacman:kwindowsystem" = "latest"
+
+[vars]
+pinentry_program = "/usr/bin/pinentry-qt"

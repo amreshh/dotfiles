@@ -1,0 +1,6 @@
+# Managed by mise: use the graphical pinentry when a display is available,
+# otherwise fall through to the default (terminal) one, e.g. over SSH.
+
+if [ -n "$WAYLAND_DISPLAY" ] || [ -n "$DISPLAY" ]; then
+    exec {{ vars.pinentry_program }} "$@"
+fi
