@@ -1,0 +1,11 @@
+.git/
+node_modules/
+.go/
+.cache/
+.local/
+.gemini/
+.claude/
+.gnupg/
+.npm/
+.terraform.d/
+.azure/
