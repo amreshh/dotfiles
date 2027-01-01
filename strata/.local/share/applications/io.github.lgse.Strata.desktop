@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Strata
+GenericName=File Manager
+Comment=Keyboard-first file manager
+Exec=/usr/bin/mise exec -- strata %U
+Icon=system-file-manager
+Terminal=false
+Categories=System;FileTools;FileManager;
+MimeType=inode/directory;
+StartupNotify=true

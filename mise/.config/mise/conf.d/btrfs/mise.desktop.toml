@@ -1,0 +1,41 @@
+[bootstrap.packages]
+"pacman:btrfs-assistant" = "latest"
+"pacman:cachyos-snapper-support" = "latest"
+"pacman:cachyos-recovery" = "latest"
+
+[tasks."setup:btrfs"]
+quiet = true
+run = '''
+[ "$(findmnt -no FSTYPE /)" = btrfs ] || exit 0
+
+need_fstab=false; need_mount=false
+grep -Eq 'compress=zstd([^:]|$)' /etc/fstab && need_fstab=true
+findmnt -no OPTIONS / | grep -q 'compress=zstd:4' || need_mount=true
+$need_fstab || $need_mount || exit 0
+
+# root needed: never prompt (the prompt would be hidden), ask for a manual run instead
+if ! sudo -n true 2>/dev/null; then
+  echo "⚠ btrfs: zstd:4 not applied yet, run: sudo -v && mise run setup:btrfs"
+  exit 0
+fi
+
+if $need_fstab; then
+  sudo -n cp /etc/fstab /etc/fstab.bak
+  sudo -n sed -E -i 's/compress=zstd([^:]|$)/compress=zstd:4\1/g' /etc/fstab
+  if ! sudo -n findmnt --verify >/dev/null; then
+    sudo -n cp /etc/fstab.bak /etc/fstab
+    echo "✘ fstab verify failed, restored the original (/etc/fstab.bak)"
+    exit 1
+  fi
+  sudo -n systemctl daemon-reload
+  echo "✔ fstab: compress=zstd:4"
+fi
+
+if $need_mount; then
+  sudo -n mount -o remount,compress=zstd:4 / && echo "✔ / remounted with zstd:4"
+fi
+'''
+
+[bootstrap.services."snapper-cleanup.timer"]
+enabled = true
+state = "running"

@@ -1,0 +1,4 @@
+[bootstrap.packages]
+"pacman:fluxcd" = "latest"
+"pacman:kubectl" = "latest"
+"pacman:talosctl" = "latest"

@@ -1,0 +1,14 @@
+[bootstrap.packages]
+"pacman:helium-browser-bin" = "latest"
+
+[tasks."setup:helium"]
+quiet = true
+run = '''
+src=/usr/share/applications/helium.desktop
+dst="$HOME/.local/share/applications/helium.desktop"
+[ -f "$src" ] || exit 0
+mkdir -p "$(dirname "$dst")"
+tmp=$(mktemp)
+sed -E 's|^Exec=([^ ]+)|Exec=\1 --password-store=gnome-libsecret|' "$src" > "$tmp"
+if cmp -s "$tmp" "$dst"; then rm "$tmp"; else mv "$tmp" "$dst" && echo "✔ helium: keyring flag in desktop entry"; fi
+'''

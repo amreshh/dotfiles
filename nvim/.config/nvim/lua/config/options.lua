@@ -13,3 +13,5 @@ vim.opt.mouse = ""
 
 -- Set cursor to block in all modes
 vim.opt.guicursor = "n-v-i-c:block-cursor"
+
+vim.g.lazyvim_lua_lsp = "emmylua_ls"

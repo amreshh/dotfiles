@@ -1,0 +1,46 @@
+[bootstrap.files."/etc/locale.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+LANG=en_US.UTF-8
+LC_ADDRESS=nl_NL.UTF-8
+LC_IDENTIFICATION=nl_NL.UTF-8
+LC_MEASUREMENT=nl_NL.UTF-8
+LC_MONETARY=nl_NL.UTF-8
+LC_NAME=nl_NL.UTF-8
+LC_NUMERIC=nl_NL.UTF-8
+LC_PAPER=nl_NL.UTF-8
+LC_TELEPHONE=nl_NL.UTF-8
+LC_TIME=en_US.UTF-8
+"""
+
+[bootstrap.files."/etc/locale.gen"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+en_US.UTF-8 UTF-8
+nl_NL.UTF-8 UTF-8
+"""
+
+[tasks."setup:locale"]
+quiet = true
+shell = "bash -c"
+run = '''
+# every locale in /etc/locale.gen must show up in locale -a (en_US.UTF-8 → en_US.utf8)
+missing=false
+while read -r name _; do
+  case "$name" in ''|\#*) continue ;; esac
+  locale -a | grep -qix "${name/UTF-8/utf8}" || missing=true
+done < /etc/locale.gen
+$missing || exit 0
+
+# root needed: never prompt (the prompt would be hidden), ask for a manual run instead
+if ! sudo -n true 2>/dev/null; then
+  echo "⚠ locales missing, run: sudo -v && mise run setup:locale"
+  exit 0
+fi
+
+sudo -n locale-gen >/dev/null && echo "✔ locales generated"
+'''

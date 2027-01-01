@@ -1,6 +1,0 @@
-[bootstrap.packages]
-"pacman:noctalia" = "latest"
-"pacman:noctalia-greeter" = "latest"
-
-[dotfile_groups]
-noctalia = {}

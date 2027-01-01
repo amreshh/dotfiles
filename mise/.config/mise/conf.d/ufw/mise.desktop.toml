@@ -1,0 +1,24 @@
+[bootstrap.packages]
+"pacman:ufw" = "latest"
+
+[bootstrap.files."/etc/ufw/ufw.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+ENABLED=yes
+LOGLEVEL=low
+"""
+notify = ["ufw"]
+
+[bootstrap.services.ufw]
+enabled = true
+state = "running"
+on_change = "restart"
+
+[tasks."setup:ufw"]
+quiet = true
+run = '''
+systemctl is-active -q ufw && grep -qx 'ENABLED=yes' /etc/ufw/ufw.conf \
+  || echo "⚠ ufw not active: check /etc/ufw/ufw.conf and systemctl status ufw"
+'''

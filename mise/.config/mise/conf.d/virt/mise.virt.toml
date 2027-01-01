@@ -1,0 +1,28 @@
+[bootstrap.packages]
+"pacman:qemu-full" = "latest"
+"pacman:virt-manager" = "latest"
+"pacman:swtpm" = "latest"
+"pacman:dnsmasq" = "latest"
+
+[bootstrap.files."/etc/libvirt/network.conf"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+firewall_backend = "iptables"
+"""
+notify = ["libvirtd"]
+
+[bootstrap.services.libvirtd]
+state = "running"
+enabled = true
+on_change = "restart"
+
+[bootstrap.services.virtnetworkd]
+masked = true
+enabled = false
+state = "stopped"
+
+[tasks."setup:virt"]
+quiet = true
+run = '''id -nG | grep -qw libvirt || echo "⚠ not in the libvirt group: sudo usermod -aG libvirt $USER (then log in again)"'''

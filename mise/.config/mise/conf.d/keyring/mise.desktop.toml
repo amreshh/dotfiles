@@ -1,0 +1,30 @@
+[bootstrap.packages]
+"pacman:gnome-keyring" = "latest"
+"pacman:libsecret" = "latest"
+
+[bootstrap.services."gnome-keyring-daemon.socket"]
+scope = "user"
+masked = false
+enabled = true
+state = "running"
+
+[bootstrap.services."gnome-keyring-daemon.service"]
+scope = "user"
+masked = false
+state = "unchanged"
+
+[bootstrap.files."/etc/pam.d/greetd"]
+owner = "root"
+group = "root"
+mode = "0644"
+content = """
+#%PAM-1.0
+
+auth       required     pam_securetty.so
+auth       requisite    pam_nologin.so
+auth       include      system-local-login
+auth       optional     pam_gnome_keyring.so
+account    include      system-local-login
+session    include      system-local-login
+session    optional     pam_gnome_keyring.so auto_start
+"""

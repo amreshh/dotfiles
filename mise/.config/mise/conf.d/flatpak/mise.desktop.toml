@@ -1,0 +1,15 @@
+[bootstrap.packages]
+"pacman:flatpak" = "latest"
+"flatpak-user:ai.storyteller.artcraft-launcher" = "latest"
+"flatpak-user:ai.storyteller.gridcraft" = "latest"
+"flatpak-user:ai.storyteller.pdfcraft" = "latest"
+"flatpak-user:ai.storyteller.photocraft" = "latest"
+"flatpak-user:ai.storyteller.wordcraft" = "latest"
+
+[bootstrap.hooks.pre-packages]
+description = "flatpak user remotes"
+run = [
+  "command -v flatpak >/dev/null || sudo pacman -S --needed --noconfirm flatpak",
+  "flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo",
+  "flatpak remote-add --user --if-not-exists artcraft-oci https://getartcraft.com/artcraft-oci.flatpakrepo",
+]

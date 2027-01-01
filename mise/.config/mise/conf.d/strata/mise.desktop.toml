@@ -1,0 +1,19 @@
+[bootstrap.packages]
+"pacman:gtk4" = "latest"
+"pacman:gtksourceview5" = "latest"
+"pacman:poppler-glib" = "latest"
+"pacman:fontconfig" = "latest"
+"pacman:bubblewrap" = "latest"
+"pacman:ffmpeg" = "latest"
+"pacman:ffmpegthumbnailer" = "latest"
+"pacman:gstreamer" = "latest"
+"pacman:gst-libav" = "latest"
+"pacman:gst-plugins-base" = "latest"
+"pacman:gst-plugins-good" = "latest"
+"pacman:gvfs" = "latest"
+
+[tools]
+"github:lgse/strata" = "latest"
+
+[dotfile_groups]
+strata = {}
