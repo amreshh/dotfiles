@@ -2,16 +2,17 @@
 "pacman:gnome-keyring" = "latest"
 "pacman:libsecret" = "latest"
 
+[bootstrap.services."gnome-keyring-daemon.service"]
+scope = "user"
+masked = false
+state = "unchanged"
+
 [bootstrap.services."gnome-keyring-daemon.socket"]
 scope = "user"
 masked = false
 enabled = true
 state = "running"
 
-[bootstrap.services."gnome-keyring-daemon.service"]
-scope = "user"
-masked = false
-state = "unchanged"
 
 [bootstrap.files."/etc/pam.d/greetd"]
 owner = "root"

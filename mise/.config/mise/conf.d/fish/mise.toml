@@ -9,4 +9,7 @@ login_shell = "fish"
 fish = {}
 
 [tasks."setup:fish"]
-run = ["fish -c 'fisher update'"]
+run = '''
+exec 3>&1; [ "{{ vars.hooks_verbose }}" = true ] || [ -n "$HOOKS_VERBOSE" ] || exec >/dev/null 2>&1
+fish -c 'fisher update' || echo "✘ fish: fisher update failed, see: HOOKS_VERBOSE=1 mise run setup:fish" >&3
+'''

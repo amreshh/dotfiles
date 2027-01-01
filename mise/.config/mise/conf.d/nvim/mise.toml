@@ -9,4 +9,8 @@ node = "lts"
 exclude = [".gitignore"]
 
 [tasks."setup:nvim"]
-run = """nvim --headless '+Lazy! sync' "+lua require('nvim-treesitter').update():wait(300000)" +qa"""
+run = '''
+exec 3>&1; [ "{{ vars.hooks_verbose }}" = true ] || [ -n "$HOOKS_VERBOSE" ] || exec >/dev/null 2>&1
+nvim --headless '+Lazy! sync' "+lua require('nvim-treesitter').update():wait(300000)" +qa \
+  || echo "✘ nvim: plugin sync failed, see: HOOKS_VERBOSE=1 mise run setup:nvim" >&3
+'''

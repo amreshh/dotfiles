@@ -1,6 +1,5 @@
 [tasks.bootstrap]
 depends = ["setup:*"]
-quiet = true
 run = "echo '✔ bootstrap finished'"
 
 [settings]
@@ -13,3 +12,6 @@ relative_symlinks = true
 
 [dotfile_groups]
 mise = {}
+
+[vars]
+hooks_verbose = false

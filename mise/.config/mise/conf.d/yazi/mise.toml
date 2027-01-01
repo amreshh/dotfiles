@@ -11,4 +11,7 @@
 yazi = {}
 
 [tasks."setup:yazi"]
-run = "ya pkg install"
+run = '''
+exec 3>&1; [ "{{ vars.hooks_verbose }}" = true ] || [ -n "$HOOKS_VERBOSE" ] || exec >/dev/null 2>&1
+ya pkg install || echo "✘ yazi: package install failed, see: HOOKS_VERBOSE=1 mise run setup:yazi" >&3
+'''
