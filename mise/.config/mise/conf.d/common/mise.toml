@@ -21,3 +21,6 @@
 "pacman:shelly" = "latest"
 "pacman:unzip" = "latest"
 "pacman:uv" = "latest"
+
+[dotfile_groups]
+ignore = {}
