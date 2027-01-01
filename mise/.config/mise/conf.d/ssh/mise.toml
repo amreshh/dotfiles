@@ -27,7 +27,7 @@ else
 fi
 
 # allowed_signers for git's signature checks, generated locally (not in the repo)
-email=$(git config --get user.email)
+email=$(git config --get user.email) || true
 if [ -n "$email" ]; then
   line="$email namespaces=\"git\" $(cut -d' ' -f1,2 ~/.ssh/id_ecdsa.pub)"
   if [ "$(cat ~/.ssh/allowed_signers 2>/dev/null)" != "$line" ]; then
