@@ -15,39 +15,86 @@ Changes are tested in the VM first, then applied on the real machine.
 
 ## New machine
 
-Bootstrap clones this repo over SSH, so the SSH key has to exist and be on GitHub first.
+> **Test VM (libvirt/virt-manager):** niri needs 3D acceleration, which a new VM doesn't have by default.
+> Without it, the session hangs after "Calling import-environment without a list of variable names is deprecated."
+> Set this up before the first login, with the VM shut down (`virsh --connect qemu:///system edit <vm>`):
+> replace the `<graphics>` and `<video>` blocks with
+>
+> ```xml
+> <graphics type='spice' autoport='yes'>
+>   <listen type='address' address='127.0.0.1'/>
+>   <gl enable='no'/>
+> </graphics>
+> <graphics type='egl-headless'>
+>   <gl rendernode='/dev/dri/by-path/pci-0000:03:00.0-render'/>
+> </graphics>
+> <video>
+>   <model type='virtio' heads='1' primary='yes'>
+>     <acceleration accel3d='yes'/>
+>   </model>
+> </video>
+> ```
+>
+> - `accel3d` gives the VM a 3D-capable GPU; `egl-headless` renders on the host GPU (the RX 7900's render node,
+>   see `ls -l /dev/dri/by-path/`); Spice only shows the result. Spice with GL on fails with a DMA-BUF error.
+> - Keep only one Spice block, and keep any `<address …/>` line from the old `<video>` block.
+> - Connect with `virt-viewer --connect qemu:///system --attach <vm>` (or virt-manager's console).
+
+The repo is public, so the first bootstrap clones it over HTTPS. No SSH key is needed yet.
 
 ```fish
 # 1. the minimum to get started
-sudo pacman -S --needed git mise openssh
+sudo pacman -S --needed git mise
 
-# 2. SSH key (ECDSA P-384, with a passphrase); same command as `mise run keys`
-ssh-keygen -t ecdsa -b 384 -a 100 -f ~/.ssh/id_ecdsa -C "$USER@$(hostname)"
-cat ~/.ssh/id_ecdsa.pub
-```
-
-3. Add the public key on GitHub twice: as an **authentication key** and as a **signing key**
-   (Settings → SSH and GPG keys).
-
-```fish
-# 4. check what bootstrap would do (use -E vm or -E wsl on those machines)
+# 2. check what bootstrap would do (use -E vm or -E wsl on those machines)
 mise -E desktop bootstrap \
-        --from 'git@github.com:amreshh/dotfiles.git?ref=mise' \
+        --from 'https://github.com/amreshh/dotfiles.git?ref=mise' \
         --from-dir ~/.dotfiles \
         --config-dir mise/.config/mise \
         --save-env --dry-run
 
-# 5. apply it (sudo -v caches your password for the hooks that need root)
-sudo -v; mise -E desktop bootstrap \
-        --from 'git@github.com:amreshh/dotfiles.git?ref=mise' \
+# 3. apply it
+mise -E desktop bootstrap \
+        --from 'https://github.com/amreshh/dotfiles.git?ref=mise' \
         --from-dir ~/.dotfiles \
         --config-dir mise/.config/mise \
         --save-env
 ```
 
-`--save-env` writes the environment to `~/.config/mise/miserc.local.toml`, so later runs are just `mise bootstrap`.
+`--save-env` saves the environment, so later runs are just `mise bootstrap`. Because of `--config-dir`, the first
+run writes it into the repo (`mise/.config/mise/miserc.local.toml`). It's machine-specific: `.gitignore` and the
+`mise` group's `exclude` keep it out of git and out of the links, but move it to its real place once:
 
-6. Finish up:
+```fish
+mv ~/.dotfiles/mise/.config/mise/miserc.local.toml ~/.config/mise/
+mise config ls | rg 'desktop\.toml'    # desktop/VM: the mise.desktop.toml modules are listed
+```
+
+The first run can take several minutes (Neovim plugins, tree-sitter parsers); `HOOKS_VERBOSE=1` in front of it
+shows the progress.
+
+```fish
+# 4. root steps the hooks couldn't do: bootstrap ends with ⚠ lines for them
+#    (the sudo password mise asked for doesn't reach the hooks)
+sudo -v && mise run setup:btrfs     # zstd:4 in fstab + remount (desktop, VM)
+sudo -v && mise run setup:locale    # only if it printed a ⚠ line too
+
+# 5. SSH key: bootstrap only reminds you (⚠ no SSH key yet), it never creates one itself
+mise run keys
+cat ~/.ssh/id_ecdsa.pub
+```
+
+6. Add the public key on GitHub twice: as an **authentication key** and as a **signing key**
+   (Settings → SSH and GPG keys).
+
+```fish
+# 7. switch the repo to SSH and check the connection
+git -C ~/.dotfiles remote set-url origin git@github.com:amreshh/dotfiles.git
+ssh -T git@github.com
+mise bootstrap          # now also writes ~/.ssh/allowed_signers from the new key
+```
+
+8. Finish up:
    - **Log out and back in:** fish becomes the login shell, greetd + the Noctalia greeter start niri,
      and PAM unlocks the gnome-keyring.
    - **Desktop only:** `sudo usermod -aG libvirt $USER`, then log in again (`setup:virt` reminds you).
@@ -69,7 +116,8 @@ mise run setup:<module>     # run one module's hook on its own
 - Run bootstrap from `~`. Inside `~/.dotfiles`, mise also reads the same files a second time as a project config.
 - Bootstrap installs what's missing and keeps files and services in line; it doesn't update packages.
   Update the system as usual.
-- Before a run that you know changes system settings (fstab, locales): `sudo -v; mise bootstrap`.
+- A ⚠ line at the end of a run means a hook needed root and skipped its change. Run the command it prints,
+  for example `sudo -v && mise run setup:btrfs`. Running the hook on its own lets sudo use your cached password.
 
 ### Bootstrap output
 
@@ -84,8 +132,9 @@ mise run setup:<module>     # run one module's hook on its own
 
 In fish, `set` without `-x` is not exported, so mise doesn't see it.
 
-- Hooks that need root use `sudo -n`. When sudo has no cached password, they make no changes and print a ⚠ line
-  with the command to run by hand, so bootstrap never waits on a hidden password prompt.
+- Hooks that need root (btrfs, locale) use `sudo -n`. Inside `mise bootstrap` they don't get sudo's cached
+  password, so when they have something to change, they make no changes and print a ⚠ line with the command
+  to run by hand. Bootstrap never waits on a hidden password prompt.
 
 ### Manual tasks
 
@@ -272,6 +321,7 @@ or restore a VM snapshot.
 | A socket won't start ("Socket service … not loaded") | its service is still masked; unmask the service before the socket |
 | A ⚠ line from a hook | run the command it prints (usually `sudo -v && mise run setup:<module>`) |
 | A hook fails without details | `HOOKS_VERBOSE=1 mise run setup:<module>` |
+| VM: black screen or hang after "Calling import-environment …" | no 3D acceleration; see the Test VM note under [New machine](#new-machine) |
 | Neovim: tree-sitter query errors | `nvim --headless "+lua require('nvim-treesitter').update():wait(300000)" +qa` |
 
 ---
