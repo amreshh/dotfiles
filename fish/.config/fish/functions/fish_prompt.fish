@@ -27,7 +27,7 @@ set -a __prompt_dir_subs '~/Projects' \uea84 # 
 set -a __prompt_dir_subs '~/Downloads' \uf409 # 
 set -a __prompt_dir_subs '~/Pictures' \uf03e # 
 set -a __prompt_dir_subs '~/Music' \uec1b # 
-set -a __prompt_dir_subs '~' \uf46d # 
+set -a __prompt_dir_subs '~' \uf015 # 
 
 # [git_branch] + [git_status]
 set -g __prompt_icon_branch \uf418 # 

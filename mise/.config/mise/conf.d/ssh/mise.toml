@@ -14,7 +14,6 @@ ssh = {}
 raw = true
 run = "test -f ~/.ssh/id_ecdsa || ssh-keygen -t ecdsa -b 384 -a 100 -f ~/.ssh/id_ecdsa -C \"$USER@$(hostname)\""
 
-# bootstrap hook: only checks, never prompts
 [tasks."setup:ssh"]
 run = '''
 if [ -f ~/.ssh/id_ecdsa ]; then
@@ -24,5 +23,16 @@ if [ -f ~/.ssh/id_ecdsa ]; then
     || echo '✔ SSH key is passphrase-protected'
 else
   echo '⚠ no SSH key yet: mise run keys'
+  exit 0
+fi
+
+# allowed_signers for git's signature checks, generated locally (not in the repo)
+email=$(git config --get user.email)
+if [ -n "$email" ]; then
+  line="$email namespaces=\"git\" $(cut -d' ' -f1,2 ~/.ssh/id_ecdsa.pub)"
+  if [ "$(cat ~/.ssh/allowed_signers 2>/dev/null)" != "$line" ]; then
+    printf '%s\n' "$line" > ~/.ssh/allowed_signers
+    echo "✔ ~/.ssh/allowed_signers updated"
+  fi
 fi
 '''

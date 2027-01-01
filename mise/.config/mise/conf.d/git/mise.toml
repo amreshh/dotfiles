@@ -4,3 +4,10 @@
 
 [dotfile_groups]
 git = {}
+
+[tasks."git:update-delta-theme"]
+description = "Download the latest TokyoNight Storm colors for delta into the repo"
+run = [
+  "curl -fsSL --create-dirs -o ~/.dotfiles/git/.config/delta/tokyonight_storm.gitconfig https://raw.githubusercontent.com/folke/tokyonight.nvim/main/extras/delta/tokyonight_storm.gitconfig",
+  "git -C ~/.dotfiles diff --stat -- git/",
+]

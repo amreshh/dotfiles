@@ -15,8 +15,6 @@
   navigate = true
   side-by-side = true
   line-numbers = true
-  features = arctic-fox tokyo
-[delta "tokyo"]
   syntax-theme = tokyonight_storm
 [merge]
   conflictStyle = zdiff3
@@ -29,6 +27,6 @@
   fsckObjects = true
 
 [include]
-  path = ~/.config/delta/themes.gitconfig
+  path = ~/.config/delta/tokyonight_storm.gitconfig
 [include]
   path = ~/.gitconfig.local
