@@ -25,7 +25,6 @@ nl_NL.UTF-8 UTF-8
 """
 
 [tasks."setup:locale"]
-quiet = true
 shell = "bash -c"
 run = '''
 # every locale in /etc/locale.gen must show up in locale -a (en_US.UTF-8 → en_US.utf8)

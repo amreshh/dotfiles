@@ -16,7 +16,6 @@ run = "test -f ~/.ssh/id_ecdsa || ssh-keygen -t ecdsa -b 384 -a 100 -f ~/.ssh/id
 
 # bootstrap hook: only checks, never prompts
 [tasks."setup:ssh"]
-quiet = true
 run = '''
 if [ -f ~/.ssh/id_ecdsa ]; then
   echo "SSH key:  $(cut -d' ' -f1,3 ~/.ssh/id_ecdsa.pub)"

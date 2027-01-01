@@ -24,5 +24,4 @@ enabled = false
 state = "stopped"
 
 [tasks."setup:virt"]
-quiet = true
 run = '''id -nG | grep -qw libvirt || echo "⚠ not in the libvirt group: sudo usermod -aG libvirt $USER (then log in again)"'''

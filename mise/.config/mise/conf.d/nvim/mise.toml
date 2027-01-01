@@ -9,5 +9,4 @@ node = "lts"
 exclude = [".gitignore"]
 
 [tasks."setup:nvim"]
-quiet = true
 run = """nvim --headless '+Lazy! sync' "+lua require('nvim-treesitter').update():wait(300000)" +qa"""

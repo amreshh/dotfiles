@@ -2,7 +2,6 @@
 "pacman:helium-browser-bin" = "latest"
 
 [tasks."setup:helium"]
-quiet = true
 run = '''
 src=/usr/share/applications/helium.desktop
 dst="$HOME/.local/share/applications/helium.desktop"

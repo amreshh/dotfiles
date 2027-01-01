@@ -1,9 +1,6 @@
 [bootstrap.packages]
 "pacman:bat" = "latest"
 
-[dotfile_groups.bat]
-exclude = ["**/download_theme.fish"]
-
 [tasks."bat:update-theme"]
 description = "Download the latest TokyoNight Storm theme into the repo"
 dir = "{{env.HOME}}/.dotfiles/bat/.config/bat/themes"
@@ -15,3 +12,6 @@ run = [
 
 [tasks."setup:bat"]
 run = "bat cache --build"
+
+[dotfile_groups]
+bat = {}

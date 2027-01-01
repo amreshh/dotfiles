@@ -4,7 +4,6 @@
 "pacman:cachyos-recovery" = "latest"
 
 [tasks."setup:btrfs"]
-quiet = true
 run = '''
 [ "$(findmnt -no FSTYPE /)" = btrfs ] || exit 0
 

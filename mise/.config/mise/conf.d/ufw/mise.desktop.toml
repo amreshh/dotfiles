@@ -17,7 +17,6 @@ state = "running"
 on_change = "restart"
 
 [tasks."setup:ufw"]
-quiet = true
 run = '''
 systemctl is-active -q ufw && grep -qx 'ENABLED=yes' /etc/ufw/ufw.conf \
   || echo "⚠ ufw not active: check /etc/ufw/ufw.conf and systemctl status ufw"

@@ -5,6 +5,7 @@ run = "echo '✔ bootstrap finished'"
 
 [settings]
 trusted_config_paths = ["~/.dotfiles"]
+task.quiet = true
 
 [settings.dotfiles]
 root = "~/.dotfiles"
