@@ -62,8 +62,8 @@ mise -E desktop bootstrap \
 ```
 
 `--save-env` saves the environment, so later runs are just `mise bootstrap`. Because of `--config-dir`, the first
-run writes it into the repo (`mise/.config/mise/miserc.local.toml`). It's machine-specific: `.gitignore` and the
-`mise` group's `exclude` keep it out of git and out of the links, but move it to its real place once:
+run writes it into the repo (`mise/.config/mise/miserc.local.toml`). It's machine-specific and must not be
+committed; `git status` shows it as untracked until you move it to its real place:
 
 ```fish
 mv ~/.dotfiles/mise/.config/mise/miserc.local.toml ~/.config/mise/
