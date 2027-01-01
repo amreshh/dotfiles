@@ -12,7 +12,7 @@ run = [
 
 [tasks."setup:bat"]
 run = '''
-exec 3>&1; [ "{{ vars.hooks_verbose }}" = true ] || [ -n "$HOOKS_VERBOSE" ] || exec >/dev/null 2>&1
+exec 3>&1; [ -n "$HOOKS_VERBOSE" ] || exec >/dev/null 2>&1
 bat cache --build || echo "✘ bat: cache build failed, see: HOOKS_VERBOSE=1 mise run setup:bat" >&3
 '''
 

@@ -12,6 +12,3 @@ relative_symlinks = true
 
 [dotfile_groups]
 mise = {}
-
-[vars]
-hooks_verbose = false
